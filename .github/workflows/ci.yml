@@ -42,7 +42,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # macos-latest is left out on purpose: the hosted macOS queue regularly
+        # leaves the job unacquired for the whole run, which reads as a failure
+        # on the branch. macOS is still covered — the cross job compiles for
+        # aarch64-macos and x86_64-macos, and development happens there.
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: mlugg/setup-zig@v2
