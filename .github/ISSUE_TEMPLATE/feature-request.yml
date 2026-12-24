@@ -1,0 +1,49 @@
+name: Missing function or feature
+description: A PHP function that is not here, or something the library should be able to do.
+title: "<function or capability>"
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Some things are **deliberately absent** and listed as such in the
+        README: locale (`setlocale`, `strcoll`, `money_format`), encoding
+        conversion (`mb_convert_encoding`, `iconv`), file digests
+        (`md5_file`), `crypt` and `password_*`, `printf`/`echo`,
+        `sscanf`/`parse_str`, `mb_strwidth` and `ENT_HTML5`. Each has a reason
+        beside it. A request to reconsider one of those is fine — please say
+        which reason you think is wrong.
+
+  - type: input
+    id: name
+    attributes:
+      label: What is missing
+      placeholder: "str_word_count with format 2  /  a streaming sprintf"
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: What you are trying to do
+      description: The real task, not the function. It often decides the shape of the answer.
+    validations:
+      required: true
+
+  - type: textarea
+    id: php
+    attributes:
+      label: PHP's version of it, if there is one
+      description: The signature, and an example with its output.
+      render: php
+
+  - type: textarea
+    id: shape
+    attributes:
+      label: How it should look here
+      description: |
+        Bear in mind the five conventions in the README — an allocator only
+        when it must allocate, `?usize` instead of `false`, `std.math.Order`
+        for comparisons, name suffixes for PHP's optional arguments, and enums
+        for PHP's constants.
+      render: zig

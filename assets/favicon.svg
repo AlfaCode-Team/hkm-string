@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">zig-string</title>
+  <!--
+    The favicon: the mark's head on a plate. A tab, a bookmark bar and an
+    avatar all crop to a square, and the whole iguana goes to mush at 16 px —
+    the eye and the crest are what survive, so this crops to them. Same paths
+    as mark.svg, scaled and clipped, so the two can never drift apart.
+  -->
+  <defs><clipPath id="plate"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <rect width="64" height="64" rx="14" fill="#F4F4F5"/>
+  <g clip-path="url(#plate)" transform="translate(32,33) scale(1.75) translate(-44,-31)">
+    <path d="M22 28 L25 18 L29 26 L32 17 L36 25 L39 17 L43 25 L46 19 L49 26 Z" fill="#777BB4"/>
+    <path d="M4 16 C3 27 9 36 20 40 C31 44 44 44 51 38 C57 33 58 27 54 24 C49 21 41 21 33 22 C22 24 12 23 4 16 Z" fill="#F7A41D"/>
+    <path d="M48 38 C47 43 50 47 53 45 C51 43 50 41 50 38 Z" fill="#F7A41D"/>
+    <circle cx="50" cy="29" r="3.5" fill="#FFFFFF"/>
+    <circle cx="51.2" cy="29" r="1.8" fill="#3F3F46"/>
+    <circle cx="46" cy="34" r="2.5" fill="#FDE3B4"/>
+  </g>
+</svg>

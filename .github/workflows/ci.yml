@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ZIG_VERSION: 0.17.1
+
+jobs:
+  format:
+    name: zig fmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - run: zig fmt --check src/ test/ examples/ build.zig
+
+  docs:
+    name: the README's numbers are still true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The badges and the status line carry hand-written counts. This fails
+      # if any of them has drifted from the code they describe.
+      - run: sh tools/check-readme.sh
+
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      # The unit tests and the 248 recorded PHP answers. No PHP needed here:
+      # the answers are committed, which is the whole point of golden.txt.
+      - run: zig build test
+      # Every README example, under a leak-checking allocator.
+      - run: zig build example
+
+  optimize:
+    name: test -Doptimize=${{ matrix.mode }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [Debug, ReleaseSafe, ReleaseFast, ReleaseSmall]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - run: zig build test -Doptimize=${{ matrix.mode }}
+
+  cross:
+    name: compile for ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - x86_64-linux-gnu
+          - aarch64-linux-musl
+          - x86_64-windows-gnu
+          - aarch64-macos
+          - x86_64-macos
+          - wasm32-wasi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - run: zig build check -Dtarget=${{ matrix.target }}
+
+  parity:
+    name: golden.txt still matches a real PHP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, ctype
+          coverage: none
+      # Regenerate the recorded answers and compare. A diff here is a real
+      # change in PHP's behaviour between the version golden.txt was recorded
+      # on (8.6.1) and the version in this job — worth reading, never worth
+      # committing blind. See CONTRIBUTING.md.
+      - name: Regenerate
+        run: php tools/gen-golden.php > /tmp/golden.new
+      - name: Compare
+        run: |
+          if ! diff -u test/golden.txt /tmp/golden.new; then
+            echo "::error file=test/golden.txt::PHP $(php -r 'echo PHP_VERSION;') disagrees with the recorded answers. Read the diff above before changing anything."
+            exit 1
+          fi
+          echo "PHP $(php -r 'echo PHP_VERSION;') agrees with all $(grep -c . test/golden.txt) recorded answers."
+
+  package:
+    name: install the static library
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: ${{ env.ZIG_VERSION }}
+      - run: zig build -Doptimize=ReleaseSafe
+      - run: ls -l zig-out/lib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libzigstring-linux-x86_64
+          path: zig-out/lib/
+          if-no-files-found: error

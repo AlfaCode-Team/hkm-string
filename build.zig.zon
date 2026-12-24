@@ -1,0 +1,23 @@
+.{
+    .name = .zig_string,
+    .version = "0.1.0",
+    // Generated once by the toolchain; never edited. Together with the name it
+    // is how Zig tells "a newer version of this package" apart from "somebody
+    // else's package claiming the name".
+    .fingerprint = 0xd2ee692eb4eee092,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "test",
+        "tools",
+        "examples",
+        "assets",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "THIRD-PARTY.md",
+    },
+}

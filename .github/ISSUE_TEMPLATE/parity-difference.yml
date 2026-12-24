@@ -1,0 +1,72 @@
+name: Difference from PHP
+description: This library gives a different answer than PHP does.
+title: "parity: <function> disagrees with PHP"
+labels: [parity]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the most valuable kind of report. The library has one job —
+        give the same answer PHP gives — so a difference is a bug by
+        definition, even when PHP's answer looks wrong.
+
+        Before filing, please check the README's **Known gaps** section: two
+        differences are known, measured and documented.
+
+  - type: input
+    id: function
+    attributes:
+      label: Function
+      placeholder: "zig_string.sprintf  /  String.wordwrap  /  zig_string.mb_str_pad"
+    validations:
+      required: true
+
+  - type: textarea
+    id: php
+    attributes:
+      label: What PHP does
+      description: The exact code, and its exact output.
+      render: php
+      placeholder: |
+        php -r 'var_dump(sprintf("%.2f", 1.125));'
+        // string(4) "1.12"
+    validations:
+      required: true
+
+  - type: textarea
+    id: zig
+    attributes:
+      label: What this library does
+      description: The equivalent call, and what came back.
+      render: zig
+      placeholder: |
+        const got = try zig_string.sprintf(a, "%.2f", .{1.125});
+        // "1.13"
+    validations:
+      required: true
+
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+      description: "`php -v`. PHP's own behaviour changes between releases; golden.txt was recorded on 8.6.1."
+      placeholder: "8.4.3"
+    validations:
+      required: true
+
+  - type: input
+    id: zig-version
+    attributes:
+      label: Zig version and library version or commit
+      placeholder: "zig 0.17.1 · zig_string 0.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: |
+        If you have found the php-src function this comes from, name it — that
+        usually settles the whole question. Non-ASCII or non-printable bytes
+        are clearest as hex.

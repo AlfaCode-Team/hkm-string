@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Zig packages are not a Dependabot ecosystem, and this library has no
+  # dependencies anyway. The actions in .github/workflows are the only thing
+  # here with a version to keep current.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "ci"
+    labels: [ci]

@@ -1,0 +1,64 @@
+name: Bug report
+description: A crash, a leak, wrong memory behaviour, or something that will not compile.
+title: "<short description>"
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For an answer that differs from PHP's, please use the **Difference from
+        PHP** template instead — it asks for the right things.
+
+        For anything that looks like a memory-safety problem reachable from
+        untrusted input, read [SECURITY.md](https://github.com/AlfaCode-Team/zig-string/blob/main/SECURITY.md) first and
+        report it privately.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The panic text, the leak report, or the compile error, in full.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest code that reproduces it
+      render: zig
+      placeholder: |
+        var s = try zig_string.String.from(allocator, "…");
+        defer s.deinit();
+        try s.…
+    validations:
+      required: true
+
+  - type: dropdown
+    id: optimize
+    attributes:
+      label: Optimize mode
+      description: Please try Debug or ReleaseSafe as well if you found it elsewhere.
+      multiple: true
+      options:
+        - Debug
+        - ReleaseSafe
+        - ReleaseFast
+        - ReleaseSmall
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Zig version, target, and library version or commit
+      placeholder: "zig 0.17.1 · aarch64-macos · zig_string 0.1.0"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: "`zig build test` passes on a clean checkout of the same version"
+        - label: I have read the README's **Known gaps** section

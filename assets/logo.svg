@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 382 100" width="382" height="100" role="img" aria-labelledby="t">
+  <title id="t">zig-string — PHP's string library, in Zig</title>
+  <!--
+    The lockup: the mark from mark.svg beside the wordmark. The wordmark is
+    drawn as strokes on one set of metrics rather than set in a font, so it
+    renders identically everywhere and needs no webfont. This file is for a
+    LIGHT background; logo-dark.svg is its twin.
+  -->
+  <g transform="translate(0,8) scale(1.3)">
+    <g stroke="#F7A41D" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M27 41 L24 50"/>
+      <path d="M45 40 L48 49"/>
+    </g>
+    <path d="M22 28 L25 18 L29 26 L32 17 L36 25 L39 17 L43 25 L46 19 L49 26 Z" fill="#777BB4"/>
+    <path d="M4 16 C3 27 9 36 20 40 C31 44 44 44 51 38 C57 33 58 27 54 24 C49 21 41 21 33 22 C22 24 12 23 4 16 Z" fill="#F7A41D"/>
+    <path d="M48 38 C47 43 50 47 53 45 C51 43 50 41 50 38 Z" fill="#F7A41D"/>
+    <circle cx="50" cy="29" r="3.5" fill="#FFFFFF"/>
+    <circle cx="51.2" cy="29" r="1.8" fill="#3F3F46"/>
+    <circle cx="46" cy="34" r="2.5" fill="#FDE3B4"/>
+  </g>
+  <g transform="translate(100,0)" fill="none" stroke="#3F3F46" stroke-width="8"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 40 H26"/>
+    <path d="M26 40 L0 68"/>
+    <path d="M0 68 H26"/>
+    <path d="M35 40 V68"/>
+    <path d="M35 28 V28"/>
+    <path d="M72 54 A14 14 0 1 1 44 54 A14 14 0 1 1 72 54"/>
+    <path d="M72 40 V74 C72 81 65 83 55 81"/>
+    <path d="M81 54 H97"/>
+    <path d="M130 45 C127 40 121 40 118 40 C109 40 106 44 106 49 C106 54 112 55 118 55 C125 56 130 59 130 61 C130 66 123 68 118 68 C112 68 108 66 106 63"/>
+    <path d="M146 22 V59 C146 66 150 68 157 67"/>
+    <path d="M139 40 H157"/>
+    <path d="M166 40 V68"/>
+    <path d="M166 52 C166 44 172 40 184 40"/>
+    <path d="M193 40 V68"/>
+    <path d="M193 28 V28"/>
+    <path d="M202 68 V54 A14 14 0 0 1 230 54 V68"/>
+    <path d="M267 54 A14 14 0 1 1 239 54 A14 14 0 1 1 267 54"/>
+    <path d="M267 40 V74 C267 81 260 83 250 81"/>
+  </g>
+</svg>

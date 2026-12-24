@@ -1,0 +1,26 @@
+# Normalise line endings in the repository; check out native.
+* text=auto
+
+# Golden answers are recorded bytes. A CRLF would change every value in the
+# file and the parity suite would start failing on Windows for no reason.
+test/golden.txt text eol=lf
+
+# Keep these exactly as written, on every platform.
+*.zig      text eol=lf
+*.php      text eol=lf
+*.md       text eol=lf
+*.yml      text eol=lf
+*.zon      text eol=lf
+LICENSE    text eol=lf
+
+# Generated from PHP by tools/ — do not hand-edit, and do not let them
+# dominate the language statistics or a pull request's diff view.
+src/casemap.zig   linguist-generated=true
+src/entities.zig  linguist-generated=true
+test/golden.txt   linguist-generated=true
+
+# The logo is artwork, not source: keep it out of the language statistics.
+*.svg  linguist-detectable=false
+
+# The tools are PHP, but this is a Zig library.
+tools/*.php  linguist-vendored=false

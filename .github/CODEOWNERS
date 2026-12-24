@@ -1,0 +1,9 @@
+# Review is requested from the maintainers by default.
+*                   @hakeemRash
+
+# Generated from PHP — a hand-edit here is almost always a mistake, so these
+# get looked at closely.
+/src/casemap.zig    @hakeemRash
+/src/entities.zig   @hakeemRash
+/test/golden.txt    @hakeemRash
+/tools/             @hakeemRash

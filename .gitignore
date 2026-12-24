@@ -1,0 +1,25 @@
+# Zig build output
+.zig-cache/
+zig-out/
+
+# Older Zig toolchains used these names
+zig-cache/
+
+# Editors and tooling
+.vscode/
+.idea/
+*.swp
+*.swo
+.zigversion
+
+# macOS, Windows, Linux file managers
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+
+# Local scratch — anything here is yours, not the project's
+/scratch/
+/tmp/
+*.local
