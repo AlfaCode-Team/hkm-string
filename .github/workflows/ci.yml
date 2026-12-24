@@ -131,6 +131,6 @@ jobs:
       - run: ls -l zig-out/lib
       - uses: actions/upload-artifact@v7
         with:
-          name: libzigstring-linux-x86_64
+          name: libhkmstring-linux-x86_64
           path: zig-out/lib/
           if-no-files-found: error

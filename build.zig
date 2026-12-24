@@ -6,21 +6,21 @@ pub fn build(b: *std.Build) void {
 
     // The importable module. A consumer wires it in with:
     //
-    //     const dep = b.dependency("zig_string", .{ .target = target, .optimize = optimize });
-    //     exe.root_module.addImport("zig_string", dep.module("zig_string"));
+    //     const dep = b.dependency("hkm_string", .{ .target = target, .optimize = optimize });
+    //     exe.root_module.addImport("hkm_string", dep.module("hkm_string"));
     //
     // or, for a sibling checkout with no package manager involved:
     //
-    //     const zig_string = b.createModule(.{
-    //         .root_source_file = b.path("../zig-string/src/root.zig"),
+    //     const hkm_string = b.createModule(.{
+    //         .root_source_file = b.path("../hkm-string/src/root.zig"),
     //         .target = target, .optimize = optimize,
     //     });
-    //     exe.root_module.addImport("zig_string", zig_string);
+    //     exe.root_module.addImport("hkm_string", hkm_string);
     //
-    // Either way the call site reads `zig_string.strtoupper(a, s)` and
-    // `zig_string.String.from(a, s)`. Package, module, repository and the
+    // Either way the call site reads `hkm_string.strtoupper(a, s)` and
+    // `hkm_string.String.from(a, s)`. Package, module, repository and the
     // installed library all carry the one name.
-    const zig_string = b.addModule("zig_string", .{
+    const hkm_string = b.addModule("hkm_string", .{
         .root_source_file = b.path("src/root.zig"),
         .target = target,
         .optimize = optimize,
@@ -31,9 +31,9 @@ pub fn build(b: *std.Build) void {
     // exists only for consumers linking from another language; `zig build`
     // installs it, nothing in this repo depends on it.
     const lib = b.addLibrary(.{
-        .name = "zigstring",
+        .name = "hkmstring",
         .linkage = .static,
-        .root_module = zig_string,
+        .root_module = hkm_string,
     });
     b.installArtifact(lib);
 
@@ -54,7 +54,7 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    parity_module.addImport("zig_string", zig_string);
+    parity_module.addImport("hkm_string", hkm_string);
     const parity_tests = b.addTest(.{ .root_module = parity_module });
 
     const test_step = b.step("test", "Run the unit and PHP-parity tests");
@@ -69,7 +69,7 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    example_module.addImport("zig_string", zig_string);
+    example_module.addImport("hkm_string", hkm_string);
     const example = b.addExecutable(.{ .name = "tour", .root_module = example_module });
     const run_example = b.addRunArtifact(example);
     b.step("example", "Run the tour in examples/").dependOn(&run_example.step);

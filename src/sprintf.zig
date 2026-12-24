@@ -69,7 +69,7 @@ pub const max_width = 1 << 20;
 
 /// `sprintf($format, ...$values)`.
 ///
-///     const s = try zig_string.sprintf(alloc, "%s is %d", .{ "answer", 42 });
+///     const s = try hkm_string.sprintf(alloc, "%s is %d", .{ "answer", 42 });
 ///
 /// The tuple is converted to `Arg` at compile time: integers and `bool` and
 /// `null` and floats and string literals all work without ceremony.

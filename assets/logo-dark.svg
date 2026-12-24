@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 382 100" width="382" height="100" role="img" aria-labelledby="t">
-  <title id="t">zig-string — PHP's string library, in Zig</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 100" width="424" height="100" role="img" aria-labelledby="t">
+  <title id="t">hkm-string — PHP's string library, in Zig</title>
   <!--
     The lockup: the mark from mark.svg beside the wordmark. The wordmark is
     drawn as strokes on one set of metrics rather than set in a font, so it
@@ -20,23 +20,23 @@
   </g>
   <g transform="translate(100,0)" fill="none" stroke="#E4E4E7" stroke-width="8"
      stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0 40 H26"/>
-    <path d="M26 40 L0 68"/>
-    <path d="M0 68 H26"/>
-    <path d="M35 40 V68"/>
-    <path d="M35 28 V28"/>
-    <path d="M72 54 A14 14 0 1 1 44 54 A14 14 0 1 1 72 54"/>
-    <path d="M72 40 V74 C72 81 65 83 55 81"/>
-    <path d="M81 54 H97"/>
-    <path d="M130 45 C127 40 121 40 118 40 C109 40 106 44 106 49 C106 54 112 55 118 55 C125 56 130 59 130 61 C130 66 123 68 118 68 C112 68 108 66 106 63"/>
-    <path d="M146 22 V59 C146 66 150 68 157 67"/>
-    <path d="M139 40 H157"/>
-    <path d="M166 40 V68"/>
-    <path d="M166 52 C166 44 172 40 184 40"/>
-    <path d="M193 40 V68"/>
-    <path d="M193 28 V28"/>
-    <path d="M202 68 V54 A14 14 0 0 1 230 54 V68"/>
-    <path d="M267 54 A14 14 0 1 1 239 54 A14 14 0 1 1 267 54"/>
-    <path d="M267 40 V74 C267 81 260 83 250 81"/>
+    <path d="M0 22 V68"/>
+    <path d="M0 54 A14 14 0 0 1 28 54 V68"/>
+    <path d="M37 22 V68"/>
+    <path d="M61 40 L39 59"/>
+    <path d="M47 52.1 L61 68"/>
+    <path d="M70 68 V51 A11 11 0 0 1 92 51 V68"/>
+    <path d="M92 51 A11 11 0 0 1 114 51 V68"/>
+    <path d="M123 54 H139"/>
+    <path d="M172 45 C169 40 163 40 160 40 C151 40 148 44 148 49 C148 54 154 55 160 55 C167 56 172 59 172 61 C172 66 165 68 160 68 C154 68 150 66 148 63"/>
+    <path d="M188 22 V59 C188 66 192 68 199 67"/>
+    <path d="M181 40 H199"/>
+    <path d="M208 40 V68"/>
+    <path d="M208 52 C208 44 214 40 226 40"/>
+    <path d="M235 40 V68"/>
+    <path d="M235 28 V28"/>
+    <path d="M244 68 V54 A14 14 0 0 1 272 54 V68"/>
+    <path d="M309 54 A14 14 0 1 1 281 54 A14 14 0 1 1 309 54"/>
+    <path d="M309 40 V74 C309 81 302 83 292 81"/>
   </g>
 </svg>

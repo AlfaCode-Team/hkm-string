@@ -49,7 +49,7 @@ if grep -q '\.dependencies = \.{}' build.zig.zon; then deps=0; else deps="some";
 claim "dependencies badge" \
       "$(sed -n 's|.*img.shields.io/badge/dependencies-\([0-9]*\)-.*|\1|p' README.md)" "$deps"
 
-# The function count on the flat zig_string.* surface ----------------------
+# The function count on the flat hkm_string.* surface ----------------------
 # Every `pub const x = module.y;` line, less the ones whose target is a type,
 # a constant or a namespace rather than a function.
 exports=$(grep -cE '^pub const [a-zA-Z_0-9]+ = [a-z_0-9]+\.[a-zA-Z_0-9]+;' src/root.zig)

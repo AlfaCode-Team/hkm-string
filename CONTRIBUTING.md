@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for looking. **zig-string** has one job — **give the same answer PHP
+Thanks for looking. **hkm-string** has one job — **give the same answer PHP
 gives** — and that single rule decides almost every question a contributor
 has. Read the next section before anything else; it is the one that catches
 people out.
@@ -60,8 +60,8 @@ Three things follow from the rule:
 | | the PHP needs `mbstring` and `ctype` (both are in a default build) |
 
 ```sh
-git clone https://github.com/AlfaCode-Team/zig-string
-cd zig-string
+git clone https://github.com/AlfaCode-Team/hkm-string
+cd hkm-string
 zig build test
 ```
 
@@ -76,7 +76,7 @@ a change adds one, say why in the pull request; the bar is deliberately high.
 zig build test                        # 122 unit tests + the 248 PHP parity cases
 zig build example                     # run examples/tour.zig — every README example
 zig build check -Dtarget=<triple>     # compile for a target without running it
-zig build -Doptimize=ReleaseSafe      # install zig-out/lib/libzigstring.a
+zig build -Doptimize=ReleaseSafe      # install zig-out/lib/libhkmstring.a
 zig fmt src/ test/ examples/ build.zig
 zig fmt --check src/ test/ examples/ build.zig
 sh tools/check-readme.sh                 # the docs' numbers still match the code
@@ -133,7 +133,7 @@ surface predictable:
 - PHP's constants are enums, not ints.
 
 **4. Export it.** Add the re-export to `src/root.zig` so it is reachable as
-`zig_string.your_function`, and add the method to `src/String.zig` if the function
+`hkm_string.your_function`, and add the method to `src/String.zig` if the function
 makes sense on an owned string. The method follows the four `String` rules in
 the README — in particular, **a failing method must leave the String exactly as
 it was**, which means building the new bytes before freeing the old.

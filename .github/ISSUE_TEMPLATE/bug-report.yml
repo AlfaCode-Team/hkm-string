@@ -10,7 +10,7 @@ body:
         PHP** template instead — it asks for the right things.
 
         For anything that looks like a memory-safety problem reachable from
-        untrusted input, read [SECURITY.md](https://github.com/AlfaCode-Team/zig-string/blob/main/SECURITY.md) first and
+        untrusted input, read [SECURITY.md](https://github.com/AlfaCode-Team/hkm-string/blob/main/SECURITY.md) first and
         report it privately.
 
   - type: textarea
@@ -27,7 +27,7 @@ body:
       label: Smallest code that reproduces it
       render: zig
       placeholder: |
-        var s = try zig_string.String.from(allocator, "…");
+        var s = try hkm_string.String.from(allocator, "…");
         defer s.deinit();
         try s.…
     validations:
@@ -51,7 +51,7 @@ body:
     id: versions
     attributes:
       label: Zig version, target, and library version or commit
-      placeholder: "zig 0.17.1 · aarch64-macos · zig_string 0.1.0"
+      placeholder: "zig 0.17.1 · aarch64-macos · hkm_string 0.1.0"
     validations:
       required: true
 

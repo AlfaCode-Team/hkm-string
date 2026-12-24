@@ -16,16 +16,16 @@ Nothing yet.
 
 ## [0.1.0] — unreleased
 
-The first release of **zig-string**. Everything below is new, so this entry describes the shape
+The first release of **hkm-string**. Everything below is new, so this entry describes the shape
 of the library rather than listing each function.
 
 ### Added
 
-- **141 functions** on a flat `zig_string.*` surface, named as PHP names them, across
+- **141 functions** on a flat `hkm_string.*` surface, named as PHP names them, across
   case, trim, search, substring, padding, splitting, joining, replacing,
   wrapping, counting, comparing, number formatting, escaping, HTML,
   encodings, digests, `sprintf`, multibyte and character classes.
-- **`zig_string.String`** — an owning, growable string type with **182 methods**,
+- **`hkm_string.String`** — an owning, growable string type with **182 methods**,
   meant to stand in for `[]const u8` wherever a value is built up rather than
   borrowed. Four rules govern it: a method PHP returns a string from mutates in
   place; a method PHP returns a number, boolean, position or order from returns
@@ -67,5 +67,5 @@ Locale (`setlocale`, `strcoll`, `money_format`), encoding conversion
 `password_*`, `printf`/`echo`, `sscanf`/`parse_str`, `mb_strwidth` and
 `ENT_HTML5`. The README says why for each.
 
-[Unreleased]: https://github.com/AlfaCode-Team/zig-string/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/AlfaCode-Team/zig-string/releases/tag/v0.1.0
+[Unreleased]: https://github.com/AlfaCode-Team/hkm-string/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/AlfaCode-Team/hkm-string/releases/tag/v0.1.0

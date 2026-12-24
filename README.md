@@ -1,38 +1,38 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <img src="assets/logo.svg" alt="zig-string" width="320">
+    <img src="assets/logo.svg" alt="hkm-string" width="320">
   </picture>
 </p>
 
-# zig-string — PHP's string library, in Zig
+# hkm-string — PHP's string library, in Zig
 
 **Every string function PHP has, named the way PHP names it, behaving the way
 PHP 8.6.1 actually behaves** — plus an owning `String` type so you can stop
 writing `defer allocator.free(…)` after every line.
 
-[![CI](https://github.com/AlfaCode-Team/zig-string/actions/workflows/ci.yml/badge.svg)](https://github.com/AlfaCode-Team/zig-string/actions/workflows/ci.yml)
+[![CI](https://github.com/AlfaCode-Team/hkm-string/actions/workflows/ci.yml/badge.svg)](https://github.com/AlfaCode-Team/hkm-string/actions/workflows/ci.yml)
 [![Zig 0.17.1](https://img.shields.io/badge/zig-0.17.1-F7A41D?logo=zig&logoColor=white)](https://ziglang.org/download/)
 [![PHP parity 248/248](https://img.shields.io/badge/PHP%20parity-248%2F248-777BB4?logo=php&logoColor=white)](test/golden.txt)
 [![dependencies 0](https://img.shields.io/badge/dependencies-0-success)](build.zig.zon)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 ```zig
-const zig_string = @import("zig_string");
+const hkm_string = @import("hkm_string");
 
 // Free functions: PHP's names, Zig's memory rules.
-const shout = try zig_string.strtoupper(allocator, "hello");   // "HELLO"
+const shout = try hkm_string.strtoupper(allocator, "hello");   // "HELLO"
 defer allocator.free(shout);
 
-const name = zig_string.trim(raw, zig_string.TRIM_DEFAULT);      // a view — nothing to free
-if (zig_string.strpos("needle in a haystack", "in")) |at| { … }  // 7, or null
+const name = hkm_string.trim(raw, hkm_string.TRIM_DEFAULT);      // a view — nothing to free
+if (hkm_string.strpos("needle in a haystack", "in")) |at| { … }  // 7, or null
 
 // Or the type, when you are building something up.
-var s = try zig_string.String.from(allocator, "  the QUICK brown fox  ");
+var s = try hkm_string.String.from(allocator, "  the QUICK brown fox  ");
 defer s.deinit();                 // one defer covers everything below
-s.trim(zig_string.TRIM_DEFAULT);  // no allocation, cannot fail
+s.trim(hkm_string.TRIM_DEFAULT);  // no allocation, cannot fail
 s.strtolower();                   // no allocation, cannot fail
-s.ucwords(zig_string.UCWORDS_DELIMITERS);
+s.ucwords(hkm_string.UCWORDS_DELIMITERS);
 try s.str_replace("Fox", "Zig");
 std.debug.print("{f}\n", .{s});     // The Quick Brown Zig
 ```
@@ -89,37 +89,37 @@ get wrong.
 ## Install
 
 ```sh
-zig fetch --save git+https://github.com/AlfaCode-Team/zig-string
+zig fetch --save git+https://github.com/AlfaCode-Team/hkm-string
 ```
 
 ```zig
 // build.zig
-const dep = b.dependency("zig_string", .{ .target = target, .optimize = optimize });
-exe.root_module.addImport("zig_string", dep.module("zig_string"));
+const dep = b.dependency("hkm_string", .{ .target = target, .optimize = optimize });
+exe.root_module.addImport("hkm_string", dep.module("hkm_string"));
 ```
 
 Or, for a checkout sitting beside yours, with no package manager involved:
 
 ```zig
-const zig_string = b.createModule(.{
-    .root_source_file = b.path("../zig-string/src/root.zig"),
+const hkm_string = b.createModule(.{
+    .root_source_file = b.path("../hkm-string/src/root.zig"),
     .target = target,
     .optimize = optimize,
 });
-exe.root_module.addImport("zig_string", zig_string);
+exe.root_module.addImport("hkm_string", hkm_string);
 ```
 
 **One name throughout** — the repository, the package, the module and the
-installed library all say `zig-string` (`zig_string` where an identifier cannot
+installed library all say `hkm-string` (`hkm_string` where an identifier cannot
 take a hyphen):
 
 ```zig
-const zig_string = @import("zig_string");
-zig_string.strtoupper(a, "hello");
-zig_string.String.from(a, "x");
+const hkm_string = @import("hkm_string");
+hkm_string.strtoupper(a, "hello");
+hkm_string.String.from(a, "x");
 ```
 
-Bind it to whatever you like, though — `dep.module("zig_string")` is the
+Bind it to whatever you like, though — `dep.module("hkm_string")` is the
 module, and the name on your side of `const … =` is yours. The examples below
 spell it out in full so there is no doubt where a function comes from.
 
@@ -135,7 +135,7 @@ file.
 
 | | **Free functions** | **`String` methods** |
 |---|---|---|
-| Call | `zig_string.strtoupper(a, s)` | `s.strtoupper()` |
+| Call | `hkm_string.strtoupper(a, s)` | `s.strtoupper()` |
 | Memory | you pass an allocator, you free the result | the String owns its bytes |
 | Views | `trim`, `substr`, `strstr` return views — no allocator, cannot fail | the same work happens **in place** — no allocation, cannot fail |
 | Best for | one-off work on bytes you already have | anything you build up, pass around or change |
@@ -145,11 +145,11 @@ Going between them is free: `s.slice()` hands any free function the bytes, and
 
 ```zig
 // A free function's result, adopted by the type — no copy.
-var s = String.adopt(a, try zig_string.strtoupper(a, "shout"));
+var s = String.adopt(a, try hkm_string.strtoupper(a, "shout"));
 defer s.deinit();
 
 // The type's bytes, borrowed by a free function — no copy either.
-const inner = zig_string.trim(s.slice(), zig_string.TRIM_DEFAULT);
+const inner = hkm_string.trim(s.slice(), hkm_string.TRIM_DEFAULT);
 ```
 
 ---
@@ -166,14 +166,14 @@ zig build example
 ### case and trim
 
 ```zig
-try zig_string.strtoupper(a, "hello world")  // HELLO WORLD
-try zig_string.ucfirst(a, "hello world")     // Hello world
-try zig_string.ucwords(a, "hELLO wORLD", zig_string.UCWORDS_DELIMITERS)
+try hkm_string.strtoupper(a, "hello world")  // HELLO WORLD
+try hkm_string.ucfirst(a, "hello world")     // Hello world
+try hkm_string.ucwords(a, "hELLO wORLD", hkm_string.UCWORDS_DELIMITERS)
                                                       // HELLO WORLD  ← see below
 
-zig_string.trim("  \t padded \n ", zig_string.TRIM_DEFAULT)  // padded     (a view)
-zig_string.rtrim("file.txt...", ".")                         // file.txt   (a view)
-zig_string.ltrim("0042abc", "0..9")                          // abc        (a `..` range)
+hkm_string.trim("  \t padded \n ", hkm_string.TRIM_DEFAULT)  // padded     (a view)
+hkm_string.rtrim("file.txt...", ".")                         // file.txt   (a view)
+hkm_string.ltrim("0042abc", "0..9")                          // abc        (a `..` range)
 ```
 
 `ucwords` upper-cases the byte after each separator and **leaves the rest
@@ -189,23 +189,23 @@ syntax here — but not in `strspn`, which skips `php_charmask` entirely.
 ```zig
 const hay = "needle in a haystack";
 
-zig_string.strpos(hay, "in")         // 7
-zig_string.strpos(hay, "cat")        // null       ← not `false`
-zig_string.strpos(hay, "needle")     // 0          ← and 0 is unambiguous
-zig_string.stripos(hay, "HAYSTACK")  // 12
-zig_string.strrpos("a/b/c/d", "/")   // 5
+hkm_string.strpos(hay, "in")         // 7
+hkm_string.strpos(hay, "cat")        // null       ← not `false`
+hkm_string.strpos(hay, "needle")     // 0          ← and 0 is unambiguous
+hkm_string.stripos(hay, "HAYSTACK")  // 12
+hkm_string.strrpos("a/b/c/d", "/")   // 5
 
-zig_string.strstr("user@example.com", "@")         // @example.com
-zig_string.strstr_before("user@example.com", "@")  // user
-zig_string.strrchr("/usr/local/bin", '/')          // /bin
-zig_string.strpbrk("This is a Simple text", "mi")  // is is a Simple text
+hkm_string.strstr("user@example.com", "@")         // @example.com
+hkm_string.strstr_before("user@example.com", "@")  // user
+hkm_string.strrchr("/usr/local/bin", '/')          // /bin
+hkm_string.strpbrk("This is a Simple text", "mi")  // is is a Simple text
 
-zig_string.str_contains(hay, "hay")                  // true
-zig_string.str_starts_with(hay, "needle")            // true
-zig_string.str_ends_with(hay, "stack")               // true
-try zig_string.substr_count("aaa", "aa")             // 1          ← non-overlapping
-zig_string.strspn("42 is the answer", "0123456789")  // 2
-zig_string.strcspn("42 is the answer", " .")         // 2
+hkm_string.str_contains(hay, "hay")                  // true
+hkm_string.str_starts_with(hay, "needle")            // true
+hkm_string.str_ends_with(hay, "stack")               // true
+try hkm_string.substr_count("aaa", "aa")             // 1          ← non-overlapping
+hkm_string.strspn("42 is the answer", "0123456789")  // 2
+hkm_string.strcspn("42 is the answer", " .")         // 2
 ```
 
 **This is the headline difference from PHP.** A position is `?usize`, so "not
@@ -219,7 +219,7 @@ haystack. `strrchr` takes a `u8`, not a string whose first byte PHP quietly uses
 Tokenising, without PHP's hidden global cursor:
 
 ```zig
-var tok = zig_string.Tokenizer.init("a/b;;c");
+var tok = hkm_string.Tokenizer.init("a/b;;c");
 tok.strtok("/;")  // a
 tok.strtok("/;")  // b
 tok.strtok("/;")  // c     ← runs of delimiters collapse
@@ -229,14 +229,14 @@ tok.strtok("/;")  // null
 ### substrings
 
 ```zig
-zig_string.substr("abcdef", 2)          // cdef    (a view)
-zig_string.substr("abcdef", -2)         // ef      (counts from the end)
-zig_string.substr_len("abcdef", 1, 3)   // bcd
-zig_string.substr_len("abcdef", 1, -1)  // bcde    (stop 1 from the end)
-zig_string.substr("abc", -99)           // abc     (out of range CLAMPS)
+hkm_string.substr("abcdef", 2)          // cdef    (a view)
+hkm_string.substr("abcdef", -2)         // ef      (counts from the end)
+hkm_string.substr_len("abcdef", 1, 3)   // bcd
+hkm_string.substr_len("abcdef", 1, -1)  // bcde    (stop 1 from the end)
+hkm_string.substr("abc", -99)           // abc     (out of range CLAMPS)
 
-try zig_string.substr_replace(a, "2026-01-15", "12", 5, 2)  // 2026-12-15
-try zig_string.str_split(a, "abcdefgh", 3)                  // abc def gh
+try hkm_string.substr_replace(a, "2026-01-15", "12", 5, 2)  // 2026-12-15
+try hkm_string.str_split(a, "abcdefgh", 3)                  // abc def gh
 ```
 
 `substr` clamps where `strpos_at` raises `error.OffsetOutOfRange` — PHP is
@@ -247,19 +247,19 @@ function.
 `str_split` allocates **only the outer array**; the chunks are views:
 
 ```zig
-const chunks = try zig_string.str_split(a, "abcdefgh", 3);
+const chunks = try hkm_string.str_split(a, "abcdefgh", 3);
 defer a.free(chunks);   // that is all — do not free the chunks
 ```
 
 ### splitting and joining
 
 ```zig
-const parts = try zig_string.explode(a, "/", "/usr/local/bin");
+const parts = try hkm_string.explode(a, "/", "/usr/local/bin");
 defer a.free(parts);                          // 4 pieces; the first is empty
-try zig_string.implode(a, " > ", parts[1..])  // usr > local > bin
+try hkm_string.implode(a, " > ", parts[1..])  // usr > local > bin
 
-try zig_string.explode_limit(a, ",", "a,b,c,d", 2)   // "a", "b,c,d"   ← the rest stays whole
-try zig_string.explode_limit(a, ",", "a,b,c,d", -1)  // 3 pieces       ← drops from the end
+try hkm_string.explode_limit(a, ",", "a,b,c,d", 2)   // "a", "b,c,d"   ← the rest stays whole
+try hkm_string.explode_limit(a, ",", "a,b,c,d", -1)  // 3 pieces       ← drops from the end
 ```
 
 Two PHP behaviours that surprise people and are kept exactly:
@@ -269,7 +269,7 @@ Two PHP behaviours that surprise people and are kept exactly:
 CSV, including the doubled-quote escape:
 
 ```zig
-const row = try zig_string.str_getcsv(a, "a,\"b,c\",\"say \"\"hi\"\"\"", ',', '"', null);
+const row = try hkm_string.str_getcsv(a, "a,\"b,c\",\"say \"\"hi\"\"\"", ',', '"', null);
 defer row.deinit(a);
 // row.fields → [ a ] [ b,c ] [ say "hi" ]
 ```
@@ -281,30 +281,30 @@ unescaping rewrites bytes — `CsvRow.deinit` frees the lot.
 ### replacing
 
 ```zig
-try zig_string.str_replace(a, "World", "Zig", "Hello World")   // Hello Zig
+try hkm_string.str_replace(a, "World", "Zig", "Hello World")   // Hello Zig
 
 var count: usize = 0;
-try zig_string.str_replace_counted(a, "a", "x", "banana", &count)  // bxnxnx, count = 3
+try hkm_string.str_replace_counted(a, "a", "x", "banana", &count)  // bxnxnx, count = 3
 
-try zig_string.str_replace_many(
+try hkm_string.str_replace_many(
     a,
     &.{ "{name}", "{day}" },
     &.{ "Ada", "Tuesday" },
     "Hi {name}, see you {day}.",
 )                                      // Hi Ada, see you Tuesday.
 
-try zig_string.str_ireplace(a, "WORLD", "Zig", "Hello world")  // Hello Zig
-try zig_string.strtr(a, "hello", "el", "ip")                   // hippo
-try zig_string.str_rot13(a, "Hello")                           // Uryyb  (its own inverse)
-try zig_string.str_increment(a, "Az")                          // Ba
-try zig_string.str_increment(a, "zz")                          // aaa    (it widens)
+try hkm_string.str_ireplace(a, "WORLD", "Zig", "Hello world")  // Hello Zig
+try hkm_string.strtr(a, "hello", "el", "ip")                   // hippo
+try hkm_string.str_rot13(a, "Hello")                           // Uryyb  (its own inverse)
+try hkm_string.str_increment(a, "Az")                          // Ba
+try hkm_string.str_increment(a, "zz")                          // aaa    (it widens)
 ```
 
 `strtr_pairs` is the one to reach for when replacements must not cascade — the
 **longest key wins** and replaced text is never rescanned:
 
 ```zig
-try zig_string.strtr_pairs(a, "hi all", &.{
+try hkm_string.strtr_pairs(a, "hi all", &.{
     .{ "hi", "hello" },
     .{ "hi all", "good day" },
 })                                     // good day   ← not "hello all"
@@ -319,17 +319,17 @@ PHP's `sprintf` is not C's, and the differences are the reason this is 800 lines
 rather than a call to `std.fmt`:
 
 ```zig
-try zig_string.sprintf(a, "%s scored %d%%", .{ "Ada", 97 })
+try hkm_string.sprintf(a, "%s scored %d%%", .{ "Ada", 97 })
                                     // Ada scored 97%
-try zig_string.sprintf(a, "[%5d][%-5d][%05d][%+d]", .{ 42, 42, 42, 42 })
+try hkm_string.sprintf(a, "[%5d][%-5d][%05d][%+d]", .{ 42, 42, 42, 42 })
                                     // [   42][42   ][00042][+42]
-try zig_string.sprintf(a, "[%'x10s][%'*10.3f]", .{ "right", 3.14159 })
+try hkm_string.sprintf(a, "[%'x10s][%'*10.3f]", .{ "right", 3.14159 })
                                     // [xxxxxright][*****3.142]   ← custom pad char
-try zig_string.sprintf(a, "%2$s, %1$s! %1$s again.", .{ "world", "Hello" })
+try hkm_string.sprintf(a, "%2$s, %1$s! %1$s again.", .{ "world", "Hello" })
                                     // Hello, world! world again. ← positional
-try zig_string.sprintf(a, "%b %o %x %X", .{ 255, 255, 255, 255 })
+try hkm_string.sprintf(a, "%b %o %x %X", .{ 255, 255, 255, 255 })
                                     // 11111111 377 ff FF
-try zig_string.sprintf(a, "%f | %.2f | %e | %g", .{ 1.5, 1234.5678, 1234.5678, 0.00001234 })
+try hkm_string.sprintf(a, "%f | %.2f | %e | %g", .{ 1.5, 1234.5678, 1234.5678, 0.00001234 })
                                     // 1.500000 | 1234.57 | 1.234568e+3 | 1.234e-5
 ```
 
@@ -340,9 +340,9 @@ zero-pads a *string*, which C never does.
 exact binary value and breaks an exact tie to the **even** digit:
 
 ```zig
-try zig_string.sprintf(a, "%.2f %.2f %.0f %.0f", .{ 1.125, 2.375, 2.5, 3.5 })
+try hkm_string.sprintf(a, "%.2f %.2f %.0f %.0f", .{ 1.125, 2.375, 2.5, 3.5 })
                                     // 1.12 2.38 2 4
-try zig_string.sprintf(a, "%f", .{1e25})
+try hkm_string.sprintf(a, "%f", .{1e25})
                                     // 10000000000000000905969664.000000
 ```
 
@@ -353,9 +353,9 @@ that round-trips. Both took replacing the formatter; see
 Money:
 
 ```zig
-try zig_string.number_format(a, 1234567.891, 2, ".", ",")  // 1,234,567.89
-try zig_string.number_format(a, 1234567.891, 2, ",", " ")  // 1 234 567,89
-try zig_string.number_format(a, 1.125, 2, ".", "")         // 1.13
+try hkm_string.number_format(a, 1234567.891, 2, ".", ",")  // 1,234,567.89
+try hkm_string.number_format(a, 1234567.891, 2, ",", " ")  // 1 234 567,89
+try hkm_string.number_format(a, 1.125, 2, ".", "")         // 1.13
 ```
 
 That last line is **not** a contradiction of `%.2f` giving `1.12` above. PHP
@@ -366,8 +366,8 @@ drift into the other.
 When the argument list is built at runtime, use `vsprintf`:
 
 ```zig
-const args = [_]zig_string.Arg{ .{ .str = "runtime" }, .{ .int = 7 } };
-try zig_string.vsprintf(a, "%s list of %d", &args)          // runtime list of 7
+const args = [_]hkm_string.Arg{ .{ .str = "runtime" }, .{ .int = 7 } };
+try hkm_string.vsprintf(a, "%s list of %d", &args)          // runtime list of 7
 ```
 
 `fprintf` writes to a writer you name. There is deliberately no `printf`: a
@@ -376,20 +376,20 @@ library that writes to stdout by itself is a library you cannot test.
 ### wrapping and counting
 
 ```zig
-try zig_string.wordwrap(a, "The quick brown fox jumped over the lazy dog", 15, "\n", true)
+try hkm_string.wordwrap(a, "The quick brown fox jumped over the lazy dog", 15, "\n", true)
 // The quick brown
 // fox jumped over
 // the lazy dog
 
-try zig_string.nl2br(a, "one\ntwo", false)              // one<br>\ntwo   ← the newline is KEPT
-try zig_string.chunk_split(a, "abcdefgh", 3, "-")       // abc-def-gh-    ← including the last
-zig_string.str_word_count("Hello wonderful world", "")  // 3
+try hkm_string.nl2br(a, "one\ntwo", false)              // one<br>\ntwo   ← the newline is KEPT
+try hkm_string.chunk_split(a, "abcdefgh", 3, "-")       // abc-def-gh-    ← including the last
+hkm_string.str_word_count("Hello wonderful world", "")  // 3
 ```
 
 `str_word_count_positions` gives each word with its byte offset:
 
 ```zig
-const found = try zig_string.str_word_count_positions(a, "Hello big world", "");
+const found = try hkm_string.str_word_count_positions(a, "Hello big world", "");
 defer a.free(found);
 // 0: Hello   6: big   10: world
 ```
@@ -397,28 +397,28 @@ defer a.free(found);
 Frequency tables, without allocating:
 
 ```zig
-const freq = zig_string.count_chars("hello");  // [256]usize by value
+const freq = hkm_string.count_chars("hello");  // [256]usize by value
 freq['l']                                      // 2
-try zig_string.count_chars_used(a, "hello")    // ehlo  ← distinct bytes, ascending
+try hkm_string.count_chars_used(a, "hello")    // ehlo  ← distinct bytes, ascending
 ```
 
 ### HTML and escaping
 
 ```zig
-try zig_string.htmlspecialchars(a, "<b>5 > 3 & \"ok\"</b>", zig_string.ENT_QUOTES)
+try hkm_string.htmlspecialchars(a, "<b>5 > 3 & \"ok\"</b>", hkm_string.ENT_QUOTES)
 // &lt;b&gt;5 &gt; 3 &amp; &quot;ok&quot;&lt;/b&gt;
 
-try zig_string.htmlentities(a, "Grüße & co", zig_string.ENT_QUOTES)
+try hkm_string.htmlentities(a, "Grüße & co", hkm_string.ENT_QUOTES)
 // Gr&uuml;&szlig;e &amp; co
 
-try zig_string.html_entity_decode(a, "caf&eacute; &amp; &#x1F600;", zig_string.ENT_QUOTES)
+try hkm_string.html_entity_decode(a, "caf&eacute; &amp; &#x1F600;", hkm_string.ENT_QUOTES)
 // café & 😀                       ← named, decimal and hex references
 
-try zig_string.strip_tags(a, "<p>Hello <b>there</b></p>")                 // Hello there
-try zig_string.strip_tags_allowed(a, "<p>Hello <b>there</b></p>", "<b>")  // Hello <b>there</b>
+try hkm_string.strip_tags(a, "<p>Hello <b>there</b></p>")                 // Hello there
+try hkm_string.strip_tags_allowed(a, "<p>Hello <b>there</b></p>", "<b>")  // Hello <b>there</b>
 
-try zig_string.addslashes(a, "O'Reilly said \"hi\"")  // O\'Reilly said \"hi\"
-try zig_string.quotemeta(a, "1+1=2?")                 // 1\+1=2\?
+try hkm_string.addslashes(a, "O'Reilly said \"hi\"")  // O\'Reilly said \"hi\"
+try hkm_string.quotemeta(a, "1+1=2?")                 // 1\+1=2\?
 ```
 
 Invalid UTF-8 becomes U+FFFD, which is PHP 8.1's default (`ENT_SUBSTITUTE`)
@@ -433,16 +433,16 @@ rather than its old empty-string answer.
 ### encodings
 
 ```zig
-try zig_string.bin2hex(a, "Zig")                     // 5a6967
-try zig_string.hex2bin(a, "5a6967")                  // Zig      (error.OddLength / error.NotHex)
-try zig_string.base64_encode(a, "Hello, World")      // SGVsbG8sIFdvcmxk
-try zig_string.base64_decode(a, "SGVsbG8sIFdvcmxk")  // Hello, World   ← strict
+try hkm_string.bin2hex(a, "Zig")                     // 5a6967
+try hkm_string.hex2bin(a, "5a6967")                  // Zig      (error.OddLength / error.NotHex)
+try hkm_string.base64_encode(a, "Hello, World")      // SGVsbG8sIFdvcmxk
+try hkm_string.base64_decode(a, "SGVsbG8sIFdvcmxk")  // Hello, World   ← strict
 
-try zig_string.urlencode(a, "a b&c=d")     // a+b%26c%3Dd    ← a space is '+'
-try zig_string.rawurlencode(a, "a b&c=d")  // a%20b%26c%3Dd  ← use this in a path
+try hkm_string.urlencode(a, "a b&c=d")     // a+b%26c%3Dd    ← a space is '+'
+try hkm_string.rawurlencode(a, "a b&c=d")  // a%20b%26c%3Dd  ← use this in a path
 
-try zig_string.quoted_printable_encode(a, "Grüße")  // Gr=C3=BC=C3=9Fe
-try zig_string.convert_uuencode(a, "Zig")           // #6FEG
+try hkm_string.quoted_printable_encode(a, "Grüße")  // Gr=C3=BC=C3=9Fe
+try hkm_string.convert_uuencode(a, "Zig")           // #6FEG
 ```
 
 `base64_decode` is **strict**: a byte outside the alphabet is
@@ -452,9 +452,9 @@ skips stray bytes instead.
 ### digests
 
 ```zig
-try zig_string.md5(a, "hello")   // 5d41402abc4b2a76b9719d911017c592
-try zig_string.sha1(a, "hello")  // aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d
-zig_string.crc32("hello")        // 907060870
+try hkm_string.md5(a, "hello")   // 5d41402abc4b2a76b9719d911017c592
+try hkm_string.sha1(a, "hello")  // aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d
+hkm_string.crc32("hello")        // 907060870
 ```
 
 > ⚠️ These are here for **cache keys, ETags and legacy columns**. MD5 and SHA-1
@@ -467,10 +467,10 @@ zig_string.crc32("hello")        // 907060870
 Comparisons answer with `std.math.Order`, so the sense cannot be read backwards:
 
 ```zig
-zig_string.strcmp("apple", "banana")     // .lt
-zig_string.strcasecmp("HELLO", "hello")  // .eq
-zig_string.strnatcmp("img12", "img2")    // .gt   ← natural order: 12 after 2
-zig_string.strcmp("img12", "img2")       // .lt   ← byte order: '1' before '2'
+hkm_string.strcmp("apple", "banana")     // .lt
+hkm_string.strcasecmp("HELLO", "hello")  // .eq
+hkm_string.strnatcmp("img12", "img2")    // .gt   ← natural order: 12 after 2
+hkm_string.strcmp("img12", "img2")       // .lt   ← byte order: '1' before '2'
 ```
 
 Natural sort, in full:
@@ -479,7 +479,7 @@ Natural sort, in full:
 var files = [_][]const u8{ "img12.png", "img10.png", "img2.png", "img1.png" };
 std.mem.sort([]const u8, &files, {}, struct {
     fn lessThan(_: void, x: []const u8, y: []const u8) bool {
-        return zig_string.strnatcmp(x, y) == .lt;
+        return hkm_string.strnatcmp(x, y) == .lt;
     }
 }.lessThan);
 // img1.png img2.png img10.png img12.png
@@ -488,15 +488,15 @@ std.mem.sort([]const u8, &files, {}, struct {
 Fuzzy matching:
 
 ```zig
-try zig_string.levenshtein(a, "kitten", "sitting")  // 3
-zig_string.similar_text("World", "Word")            // 4
+try hkm_string.levenshtein(a, "kitten", "sitting")  // 3
+hkm_string.similar_text("World", "Word")            // 4
 
 var percent: f64 = 0;
-zig_string.similar_text_percent("Hello", "World", &percent);  // 1 char, 20.0%
+hkm_string.similar_text_percent("Hello", "World", &percent);  // 1 char, 20.0%
 
-zig_string.soundex("Robert")                // R163
-zig_string.soundex("Rupert")                // R163   ← they sound alike
-try zig_string.metaphone(a, "Thompson", 0)  // 0MPSN  ← 'TH' is '0'
+hkm_string.soundex("Robert")                // R163
+hkm_string.soundex("Rupert")                // R163   ← they sound alike
+try hkm_string.metaphone(a, "Thompson", 0)  // 0MPSN  ← 'TH' is '0'
 ```
 
 `similar_text` is a greedy heuristic, not a distance, and it is **not
@@ -511,17 +511,17 @@ are — not grapheme clusters.
 
 ```zig
 "Grüße".len                    // 7 bytes
-zig_string.mb_strlen("Grüße")  // 5 characters
+hkm_string.mb_strlen("Grüße")  // 5 characters
 
-zig_string.mb_substr_len("Grüße", 1, 3)  // rüß    ← characters, not bytes
-zig_string.mb_strpos("Grüße", "ß")       // 3
-zig_string.mb_check_encoding("a\xFFb")   // false
+hkm_string.mb_substr_len("Grüße", 1, 3)  // rüß    ← characters, not bytes
+hkm_string.mb_strpos("Grüße", "ß")       // 3
+hkm_string.mb_check_encoding("a\xFFb")   // false
 
-try zig_string.mb_strtoupper(a, "Grüße")                                 // GRÜSSE ← ß becomes SS, so it GROWS
-try zig_string.mb_convert_case(a, "él niño", .title)                     // Él Niño
-try zig_string.mb_str_split(a, "Grüße", 1)                               // 5 pieces; [2] is "ü"
-try zig_string.mb_strrev(a, "Grüße")                                     // eßürG  ← strrev would break it
-try zig_string.mb_str_pad(a, "Grüße", 8, ".", zig_string.STR_PAD_RIGHT)  // Grüße...
+try hkm_string.mb_strtoupper(a, "Grüße")                                 // GRÜSSE ← ß becomes SS, so it GROWS
+try hkm_string.mb_convert_case(a, "él niño", .title)                     // Él Niño
+try hkm_string.mb_str_split(a, "Grüße", 1)                               // 5 pieces; [2] is "ü"
+try hkm_string.mb_strrev(a, "Grüße")                                     // eßürG  ← strrev would break it
+try hkm_string.mb_str_pad(a, "Grüße", 8, ".", hkm_string.STR_PAD_RIGHT)  // Grüße...
 ```
 
 That last one matters for anything in columns: `str_pad` counts bytes and would
@@ -535,12 +535,12 @@ than rejected, so none of these can fail on malformed input. The rule is exact:
 ### character classes
 
 ```zig
-zig_string.ctype_digit("0123")     // true
-zig_string.ctype_digit("-1")       // false   ← not "is a number"
-zig_string.ctype_alpha("abcDEF")   // true
-zig_string.ctype_alnum("abc 123")  // false   ← the space fails it
-zig_string.ctype_xdigit("1A2b")    // true
-zig_string.ctype_digit("")         // false   ← the EMPTY string is false for every one
+hkm_string.ctype_digit("0123")     // true
+hkm_string.ctype_digit("-1")       // false   ← not "is a number"
+hkm_string.ctype_alpha("abcDEF")   // true
+hkm_string.ctype_alnum("abc 123")  // false   ← the space fails it
+hkm_string.ctype_xdigit("1A2b")    // true
+hkm_string.ctype_digit("")         // false   ← the EMPTY string is false for every one
 ```
 
 That last line is PHP 8's behaviour and the opposite of the vacuous-truth answer
@@ -556,14 +556,14 @@ every caller needs a `defer`. That is the right trade for pure functions. It is
 the wrong trade for a value you build up, hand around and change.
 
 ```zig
-const String = zig_string.String;
+const String = hkm_string.String;
 
 var s = try String.from(a, "  the QUICK brown fox  ");
 defer s.deinit();              // ONE defer, for everything below
 
-s.trim(zig_string.TRIM_DEFAULT);  // in place, infallible
+s.trim(hkm_string.TRIM_DEFAULT);  // in place, infallible
 s.strtolower();                   // in place, infallible
-s.ucwords(zig_string.UCWORDS_DELIMITERS);
+s.ucwords(hkm_string.UCWORDS_DELIMITERS);
 try s.str_replace("Fox", "Zig");
 try s.append("!");             // The Quick Brown Zig!
 ```
@@ -643,7 +643,7 @@ for (rows) |row| {
     var label = try String.from(a, row.name);
     defer label.deinit();
     label.ucfirst();
-    try label.str_pad(10, ".", zig_string.STR_PAD_RIGHT);
+    try label.str_pad(10, ".", hkm_string.STR_PAD_RIGHT);
 
     try report.append(label);
     try report.appendSprintf("%8.2f\n", .{row.amount});   // PHP's grammar
@@ -748,7 +748,7 @@ Whole tasks, not single calls. All of these run in
 var slug = try String.from(a, "  Héllo, World! Zig & PHP (2026)  ");
 defer slug.deinit();
 
-slug.trim(zig_string.TRIM_DEFAULT);
+slug.trim(hkm_string.TRIM_DEFAULT);
 try slug.mb_strtolower();                       // Unicode-aware: É → é
 try slug.str_replace_many(
     &.{ "é", "è", "ü", "ß", " & " },
@@ -769,10 +769,10 @@ clean.trim("-");
 
 ```zig
 var name = try String.from(a, row.name);
-try name.mb_str_pad(16, " ", zig_string.STR_PAD_RIGHT);   // CHARACTERS, so ü lines up
+try name.mb_str_pad(16, " ", hkm_string.STR_PAD_RIGHT);   // CHARACTERS, so ü lines up
 
 var money = try String.number_format(a, amount, 2, ".", ",");
-try money.str_pad(9, " ", zig_string.STR_PAD_LEFT);
+try money.str_pad(9, " ", hkm_string.STR_PAD_LEFT);
 
 try table.appendSprintf("%-6s", .{row.sku});
 try table.append(name);
@@ -791,7 +791,7 @@ C-333 Filter papers    250 x     20.00
 
 ```zig
 const line = "7,\"Beans, dark roast\",12.50,\"says \"\"strong\"\"\"";
-const row = try zig_string.str_getcsv(a, line, ',', '"', null);
+const row = try hkm_string.str_getcsv(a, line, ',', '"', null);
 defer row.deinit(a);
 // 7
 // Beans, dark roast
@@ -819,7 +819,7 @@ again.
 ### Word frequency
 
 ```zig
-const words = try zig_string.str_word_count_words(a, text, "");
+const words = try hkm_string.str_word_count_words(a, text, "");
 defer a.free(words);        // views; free the array only
 
 var counts: std.StringHashMapUnmanaged(usize) = .empty;
@@ -835,13 +835,13 @@ for (words) |w| {
 ```zig
 var best_distance: usize = std.math.maxInt(usize);
 for (names) |name| {
-    const d = try zig_string.levenshtein(a, "Jonathon Smyth", name);
+    const d = try hkm_string.levenshtein(a, "Jonathon Smyth", name);
     if (d < best_distance) { best_distance = d; best = name; }
 }
 // Jonathan Smith (distance 2)
 
-zig_string.soundex("Smyth")  // S530
-zig_string.soundex("Smith")  // S530   — equal, so they sound alike
+hkm_string.soundex("Smyth")  // S530
+hkm_string.soundex("Smith")  // S530   — equal, so they sound alike
 ```
 
 Use `levenshtein` for typos and `soundex`/`metaphone` for things that sound
@@ -852,7 +852,7 @@ alike. They answer different questions.
 ```zig
 var safe = try String.from(a, "<script>alert('xss')</script> & \"quotes\"");
 defer safe.deinit();
-try safe.htmlspecialchars(zig_string.ENT_QUOTES);
+try safe.htmlspecialchars(hkm_string.ENT_QUOTES);
 // &lt;script&gt;alert(&#039;xss&#039;)&lt;/script&gt; &amp; &quot;quotes&quot;
 ```
 
@@ -1060,7 +1060,7 @@ Named so you do not go looking:
 ## Layout and commands
 
 ```
-src/root.zig        the flat zig_string.* surface — start here
+src/root.zig        the flat hkm_string.* surface — start here
 src/String.zig      the owning String type
 src/common.zig      PHP's constants, and the offset arithmetic everything defers to
 src/utf8.zig        UTF-8 decoding with PHP's maximal-subpart error recovery
@@ -1085,9 +1085,9 @@ nothing traced. It ships in three forms:
 
 | | |
 |---|---|
-| <img src="assets/logo.svg" alt="the zig-string lockup" width="240"> | **`assets/logo.svg`** — the lockup. `logo-dark.svg` is its twin for a dark background; the wordmark is drawn as strokes, not set in a font, so it renders identically everywhere. |
-| <img src="assets/mark.svg" alt="the zig-string iguana" width="72"> | **`assets/mark.svg`** — the iguana alone, on a transparent background, for anywhere the wordmark would be redundant. |
-| <img src="assets/favicon.svg" alt="the zig-string favicon" width="48"> | **`assets/favicon.svg`** — the head on a plate. A tab, a bookmark bar and an avatar all crop to a square, and the whole animal goes to mush at 16 px; the eye and the crest are what survive. Same paths as the mark, scaled and clipped, so the two cannot drift apart. |
+| <img src="assets/logo.svg" alt="the hkm-string lockup" width="240"> | **`assets/logo.svg`** — the lockup. `logo-dark.svg` is its twin for a dark background; the wordmark is drawn as strokes, not set in a font, so it renders identically everywhere. |
+| <img src="assets/mark.svg" alt="the hkm-string iguana" width="72"> | **`assets/mark.svg`** — the iguana alone, on a transparent background, for anywhere the wordmark would be redundant. |
+| <img src="assets/favicon.svg" alt="the hkm-string favicon" width="48"> | **`assets/favicon.svg`** — the head on a plate. A tab, a bookmark bar and an avatar all crop to a square, and the whole animal goes to mush at 16 px; the eye and the crest are what survive. Same paths as the mark, scaled and clipped, so the two cannot drift apart. |
 
 ```html
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -1106,7 +1106,7 @@ THIRD-PARTY.md      every function ported from php-src, with its source file
 zig build test                     # 122 unit tests + the 248 parity cases
 zig build example                  # the runnable tour
 zig build check -Dtarget=…         # compile for a target without running it
-zig build                          # install libzigstring.a for non-Zig callers
+zig build                          # install libhkmstring.a for non-Zig callers
 sh tools/check-readme.sh           # every number above is checked against the code
 ```
 

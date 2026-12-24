@@ -2,10 +2,10 @@
 //! methods.
 //!
 //! ```zig
-//! var s = try zig_string.String.from(allocator, "  Hello, World  ");
+//! var s = try hkm_string.String.from(allocator, "  Hello, World  ");
 //! defer s.deinit();
 //!
-//! s.trim(zig_string.TRIM_DEFAULT);             // no allocation, cannot fail
+//! s.trim(hkm_string.TRIM_DEFAULT);             // no allocation, cannot fail
 //! s.strtoupper();                       // no allocation, cannot fail
 //! try s.str_replace("WORLD", "ZIG");
 //! try s.append("!");
@@ -587,7 +587,7 @@ pub fn replaceRange(self: *String, index: usize, count: usize, value: anytype) A
 /// Keep only the bytes `view` covers. `view` MUST be a slice of this String's
 /// own bytes — it is how the view-returning methods become mutations:
 ///
-///     s.keep(zig_string.trim(s.slice(), zig_string.TRIM_DEFAULT));
+///     s.keep(hkm_string.trim(s.slice(), hkm_string.TRIM_DEFAULT));
 ///
 /// No allocation, cannot fail.
 pub fn keep(self: *String, view: []const u8) void {
@@ -1596,10 +1596,10 @@ const t = std.testing;
 
 test "String is a type, not a namespace" {
     // `src/String.zig` IS the struct: the file's own fields are the type's
-    // fields, so `zig_string.String` can be annotated, nested, stored and passed like
+    // fields, so `hkm_string.String` can be annotated, nested, stored and passed like
     // any other. The risk this guards against is someone turning the file into
     // a namespace holding `pub const String = struct {…}`, which would still
-    // compile here but would make the public name `zig_string.String.String`.
+    // compile here but would make the public name `hkm_string.String.String`.
     const info = @typeInfo(String);
     try t.expectEqual(std.builtin.TypeId.@"struct", @as(std.builtin.TypeId, info));
     try t.expectEqual(@as(usize, 3), info.@"struct".field_names.len);

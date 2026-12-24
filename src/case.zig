@@ -65,7 +65,7 @@ pub fn ucwords(allocator: Allocator, s: []const u8, separators: []const u8) Allo
 /// Not a PHP concept — PHP strings are values and every one of these returns a
 /// new one. They are here because the allocating forms above are a waste when
 /// the caller is holding a `[]u8` it is free to modify, and because reaching
-/// for `std.ascii.lowerString` mid-port breaks the `zig_string.*` reading.
+/// for `std.ascii.lowerString` mid-port breaks the `hkm_string.*` reading.
 pub const inplace = struct {
     pub fn strtolower(s: []u8) []u8 {
         for (s) |*c| c.* = std.ascii.toLower(c.*);

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/AlfaCode-Team/zig-string/security/advisories/new
+    url: https://github.com/AlfaCode-Team/hkm-string/security/advisories/new
     about: Report privately. Please do not open a public issue — see SECURITY.md.
   - name: Question or idea
-    url: https://github.com/AlfaCode-Team/zig-string/discussions
+    url: https://github.com/AlfaCode-Team/hkm-string/discussions
     about: Ask how something works, or float an idea before opening a pull request.

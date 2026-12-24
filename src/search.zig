@@ -269,7 +269,7 @@ pub fn str_ends_with(haystack: []const u8, needle: []const u8) bool {
 /// libraries tokenising at once corrupt each other. Here the cursor is a value
 /// you hold:
 ///
-///     var tok = zig_string.Tokenizer.init("a/b;c");
+///     var tok = hkm_string.Tokenizer.init("a/b;c");
 ///     while (tok.strtok("/;")) |piece| { … }
 ///
 /// Semantics are PHP's: runs of delimiters collapse, leading delimiters are

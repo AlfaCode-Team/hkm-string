@@ -17,7 +17,7 @@ body:
     id: function
     attributes:
       label: Function
-      placeholder: "zig_string.sprintf  /  String.wordwrap  /  zig_string.mb_str_pad"
+      placeholder: "hkm_string.sprintf  /  String.wordwrap  /  hkm_string.mb_str_pad"
     validations:
       required: true
 
@@ -40,7 +40,7 @@ body:
       description: The equivalent call, and what came back.
       render: zig
       placeholder: |
-        const got = try zig_string.sprintf(a, "%.2f", .{1.125});
+        const got = try hkm_string.sprintf(a, "%.2f", .{1.125});
         // "1.13"
     validations:
       required: true
@@ -58,7 +58,7 @@ body:
     id: zig-version
     attributes:
       label: Zig version and library version or commit
-      placeholder: "zig 0.17.1 · zig_string 0.1.0"
+      placeholder: "zig 0.17.1 · hkm_string 0.1.0"
     validations:
       required: true
 

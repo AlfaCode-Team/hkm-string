@@ -13,7 +13,7 @@
 //! wants reading rather than committing.
 
 const std = @import("std");
-const zig_string = @import("zig_string");
+const hkm_string = @import("hkm_string");
 
 const golden_text = @embedFile("golden.txt");
 
@@ -52,7 +52,7 @@ fn num(label: []const u8, v: anytype) !void {
 
 /// Join slices with '|', matching the generator's `implode('|', …)`.
 fn joined(label: []const u8, parts: []const []const u8) !void {
-    try put(label, try zig_string.implode(a, "|", parts));
+    try put(label, try hkm_string.implode(a, "|", parts));
 }
 
 const inf = std.math.inf(f64);
@@ -60,302 +60,302 @@ const nan = std.math.nan(f64);
 
 fn build() !void {
     // ── case ────────────────────────────────────────────────────────────────
-    try put("strtoupper.ascii", try zig_string.strtoupper(a, "hello World 42"));
-    try put("strtoupper.latin1", try zig_string.strtoupper(a, "Grüße"));
-    try put("strtolower.mixed", try zig_string.strtolower(a, "HeLLo ÄBC"));
-    try put("ucfirst.basic", try zig_string.ucfirst(a, "hello world"));
-    try put("ucfirst.empty", try zig_string.ucfirst(a, ""));
-    try put("lcfirst.basic", try zig_string.lcfirst(a, "HELLO"));
-    try put("ucwords.default", try zig_string.ucwords(a, "hELLO wORLD", zig_string.UCWORDS_DELIMITERS));
-    try put("ucwords.delims", try zig_string.ucwords(a, "hello|world-again", "|-"));
+    try put("strtoupper.ascii", try hkm_string.strtoupper(a, "hello World 42"));
+    try put("strtoupper.latin1", try hkm_string.strtoupper(a, "Grüße"));
+    try put("strtolower.mixed", try hkm_string.strtolower(a, "HeLLo ÄBC"));
+    try put("ucfirst.basic", try hkm_string.ucfirst(a, "hello world"));
+    try put("ucfirst.empty", try hkm_string.ucfirst(a, ""));
+    try put("lcfirst.basic", try hkm_string.lcfirst(a, "HELLO"));
+    try put("ucwords.default", try hkm_string.ucwords(a, "hELLO wORLD", hkm_string.UCWORDS_DELIMITERS));
+    try put("ucwords.delims", try hkm_string.ucwords(a, "hello|world-again", "|-"));
 
     // ── trim ────────────────────────────────────────────────────────────────
-    try put("trim.default", zig_string.trim(" \t\n\r\x00\x0Babc\x0B\x00\r\n\t ", zig_string.TRIM_DEFAULT));
-    try put("trim.formfeed", zig_string.trim("\x0Cabc\x0C", zig_string.TRIM_DEFAULT));
-    try put("trim.range", zig_string.trim("xyzHelloxyz", "x..z"));
-    try put("ltrim.spaces", zig_string.ltrim("  abc  ", zig_string.TRIM_DEFAULT));
-    try put("rtrim.spaces", zig_string.rtrim("  abc  ", zig_string.TRIM_DEFAULT));
-    try put("trim.allgone", zig_string.trim("     ", zig_string.TRIM_DEFAULT));
+    try put("trim.default", hkm_string.trim(" \t\n\r\x00\x0Babc\x0B\x00\r\n\t ", hkm_string.TRIM_DEFAULT));
+    try put("trim.formfeed", hkm_string.trim("\x0Cabc\x0C", hkm_string.TRIM_DEFAULT));
+    try put("trim.range", hkm_string.trim("xyzHelloxyz", "x..z"));
+    try put("ltrim.spaces", hkm_string.ltrim("  abc  ", hkm_string.TRIM_DEFAULT));
+    try put("rtrim.spaces", hkm_string.rtrim("  abc  ", hkm_string.TRIM_DEFAULT));
+    try put("trim.allgone", hkm_string.trim("     ", hkm_string.TRIM_DEFAULT));
 
     // ── search ──────────────────────────────────────────────────────────────
-    try posv("strpos.hit0", zig_string.strpos("abc", "a"));
-    try posv("strpos.miss", zig_string.strpos("abc", "z"));
-    try posv("strpos.empty", zig_string.strpos("abc", ""));
-    try posv("strpos.offset", try zig_string.strpos_at("abcabc", "a", 1));
-    try posv("strpos.negoffset", try zig_string.strpos_at("abcabc", "a", -3));
-    try posv("stripos.basic", zig_string.stripos("ABCabc", "bc"));
-    try posv("strrpos.basic", zig_string.strrpos("abcabc", "b"));
-    try posv("strrpos.negneedlelong", try zig_string.strrpos_at("abcabc", "bc", -1));
-    try posv("strrpos.neg1", try zig_string.strrpos_at("abcabc", "b", -1));
-    try posv("strrpos.neg3", try zig_string.strrpos_at("abcabc", "b", -3));
-    try posv("strrpos.posoffset", try zig_string.strrpos_at("abcabc", "a", 1));
-    try posv("strripos.basic", zig_string.strripos("abcAbc", "AB"));
-    try posv("strripos.offset", try zig_string.strripos_at("abcAbc", "a", 1));
-    try put("strstr.after", zig_string.strstr("user@example.com", "@").?);
-    try put("strstr.before", zig_string.strstr_before("user@example.com", "@").?);
-    try put("stristr.after", zig_string.stristr("abcBC", "bc").?);
-    try put("strrchr.path", zig_string.strrchr("/a/b/file.txt", '/').?);
-    try put("strpbrk.basic", zig_string.strpbrk("This is a test", "st").?);
-    try num("strspn.digits", zig_string.strspn("42 is the answer", "0123456789 "));
-    try num("strcspn.basic", zig_string.strcspn("42 is", " i"));
-    try num("substr_count.overlap", try zig_string.substr_count("aaa", "aa"));
-    try num("substr_count.basic", try zig_string.substr_count("hello hello", "hello"));
-    try boolean("str_contains.empty", zig_string.str_contains("abc", ""));
-    try boolean("str_starts_with.yes", zig_string.str_starts_with("abcdef", "abc"));
-    try boolean("str_ends_with.no", zig_string.str_ends_with("abcdef", "abc"));
+    try posv("strpos.hit0", hkm_string.strpos("abc", "a"));
+    try posv("strpos.miss", hkm_string.strpos("abc", "z"));
+    try posv("strpos.empty", hkm_string.strpos("abc", ""));
+    try posv("strpos.offset", try hkm_string.strpos_at("abcabc", "a", 1));
+    try posv("strpos.negoffset", try hkm_string.strpos_at("abcabc", "a", -3));
+    try posv("stripos.basic", hkm_string.stripos("ABCabc", "bc"));
+    try posv("strrpos.basic", hkm_string.strrpos("abcabc", "b"));
+    try posv("strrpos.negneedlelong", try hkm_string.strrpos_at("abcabc", "bc", -1));
+    try posv("strrpos.neg1", try hkm_string.strrpos_at("abcabc", "b", -1));
+    try posv("strrpos.neg3", try hkm_string.strrpos_at("abcabc", "b", -3));
+    try posv("strrpos.posoffset", try hkm_string.strrpos_at("abcabc", "a", 1));
+    try posv("strripos.basic", hkm_string.strripos("abcAbc", "AB"));
+    try posv("strripos.offset", try hkm_string.strripos_at("abcAbc", "a", 1));
+    try put("strstr.after", hkm_string.strstr("user@example.com", "@").?);
+    try put("strstr.before", hkm_string.strstr_before("user@example.com", "@").?);
+    try put("stristr.after", hkm_string.stristr("abcBC", "bc").?);
+    try put("strrchr.path", hkm_string.strrchr("/a/b/file.txt", '/').?);
+    try put("strpbrk.basic", hkm_string.strpbrk("This is a test", "st").?);
+    try num("strspn.digits", hkm_string.strspn("42 is the answer", "0123456789 "));
+    try num("strcspn.basic", hkm_string.strcspn("42 is", " i"));
+    try num("substr_count.overlap", try hkm_string.substr_count("aaa", "aa"));
+    try num("substr_count.basic", try hkm_string.substr_count("hello hello", "hello"));
+    try boolean("str_contains.empty", hkm_string.str_contains("abc", ""));
+    try boolean("str_starts_with.yes", hkm_string.str_starts_with("abcdef", "abc"));
+    try boolean("str_ends_with.no", hkm_string.str_ends_with("abcdef", "abc"));
 
     // ── substring ───────────────────────────────────────────────────────────
-    try put("substr.pos", zig_string.substr("abcdef", 2));
-    try put("substr.neg", zig_string.substr("abcdef", -2));
-    try put("substr.underflow", zig_string.substr("abcdef", -99));
-    try put("substr.overflow", zig_string.substr("abcdef", 99));
-    try put("substr.neglen", zig_string.substr_len("abcdef", 1, -2));
-    try put("substr.neglen.empty", zig_string.substr_len("abc", 1, -5));
-    try put("substr_replace.grow", try zig_string.substr_replace(a, "Hello world", "brave new ", 6, 0));
-    try put("substr_replace.cut", try zig_string.substr_replace(a, "Hello world", "", 5, null));
-    try put("substr_replace.neg", try zig_string.substr_replace(a, "abcdef", "X", -2, null));
-    try ord3("substr_compare.eq", try zig_string.substr_compare("Hello world", "world", 6));
-    try ord3("substr_compare.ci", try zig_string.substr_compare_len("Hello WORLD", "world", 6, null, true));
-    try joined("str_split.3", try zig_string.str_split(a, "abcdefg", 3));
-    try num("str_split.empty", (try zig_string.str_split(a, "", 3)).len);
+    try put("substr.pos", hkm_string.substr("abcdef", 2));
+    try put("substr.neg", hkm_string.substr("abcdef", -2));
+    try put("substr.underflow", hkm_string.substr("abcdef", -99));
+    try put("substr.overflow", hkm_string.substr("abcdef", 99));
+    try put("substr.neglen", hkm_string.substr_len("abcdef", 1, -2));
+    try put("substr.neglen.empty", hkm_string.substr_len("abc", 1, -5));
+    try put("substr_replace.grow", try hkm_string.substr_replace(a, "Hello world", "brave new ", 6, 0));
+    try put("substr_replace.cut", try hkm_string.substr_replace(a, "Hello world", "", 5, null));
+    try put("substr_replace.neg", try hkm_string.substr_replace(a, "abcdef", "X", -2, null));
+    try ord3("substr_compare.eq", try hkm_string.substr_compare("Hello world", "world", 6));
+    try ord3("substr_compare.ci", try hkm_string.substr_compare_len("Hello WORLD", "world", 6, null, true));
+    try joined("str_split.3", try hkm_string.str_split(a, "abcdefg", 3));
+    try num("str_split.empty", (try hkm_string.str_split(a, "", 3)).len);
 
     // ── building ────────────────────────────────────────────────────────────
-    try put("str_pad.noop", try zig_string.str_pad(a, "abcdef", 3, " ", .right));
-    try put("str_pad.left", try zig_string.str_pad(a, "5", 7, "-=", .left));
-    try put("str_pad.both", try zig_string.str_pad(a, "x", 6, "ab", .both));
-    try put("str_pad.zero", try zig_string.str_pad(a, "42", 5, "0", .left));
-    try put("str_repeat.3", try zig_string.str_repeat(a, "ab", 3));
-    try put("str_repeat.0", try zig_string.str_repeat(a, "ab", 0));
-    try put("strrev.ascii", try zig_string.strrev(a, "Hello"));
+    try put("str_pad.noop", try hkm_string.str_pad(a, "abcdef", 3, " ", .right));
+    try put("str_pad.left", try hkm_string.str_pad(a, "5", 7, "-=", .left));
+    try put("str_pad.both", try hkm_string.str_pad(a, "x", 6, "ab", .both));
+    try put("str_pad.zero", try hkm_string.str_pad(a, "42", 5, "0", .left));
+    try put("str_repeat.3", try hkm_string.str_repeat(a, "ab", 3));
+    try put("str_repeat.0", try hkm_string.str_repeat(a, "ab", 0));
+    try put("strrev.ascii", try hkm_string.strrev(a, "Hello"));
 
     // ── split / join ────────────────────────────────────────────────────────
-    try joined("explode.empties", try zig_string.explode(a, ",", "a,,b,"));
-    try num("explode.emptysubject", (try zig_string.explode(a, ",", "")).len);
-    try joined("explode.limit2", try zig_string.explode_limit(a, ",", "a,b,c,d", 2));
-    try joined("explode.limit0", try zig_string.explode_limit(a, ",", "a,b,c", 0));
-    try joined("explode.limitneg", try zig_string.explode_limit(a, ",", "a,b,c,d", -2));
-    try num("explode.limitnegall", (try zig_string.explode_limit(a, ",", "a,b", -5)).len);
-    try put("implode.basic", try zig_string.implode(a, "/", &.{ "usr", "local", "bin" }));
-    try put("implode.empty", try zig_string.implode(a, ",", &.{}));
+    try joined("explode.empties", try hkm_string.explode(a, ",", "a,,b,"));
+    try num("explode.emptysubject", (try hkm_string.explode(a, ",", "")).len);
+    try joined("explode.limit2", try hkm_string.explode_limit(a, ",", "a,b,c,d", 2));
+    try joined("explode.limit0", try hkm_string.explode_limit(a, ",", "a,b,c", 0));
+    try joined("explode.limitneg", try hkm_string.explode_limit(a, ",", "a,b,c,d", -2));
+    try num("explode.limitnegall", (try hkm_string.explode_limit(a, ",", "a,b", -5)).len);
+    try put("implode.basic", try hkm_string.implode(a, "/", &.{ "usr", "local", "bin" }));
+    try put("implode.empty", try hkm_string.implode(a, ",", &.{}));
     {
-        const row = try zig_string.str_getcsv(a, "a,\"b,c\",\"say \"\"hi\"\"\",", ',', '"', null);
+        const row = try hkm_string.str_getcsv(a, "a,\"b,c\",\"say \"\"hi\"\"\",", ',', '"', null);
         const views = try a.alloc([]const u8, row.fields.len);
         for (row.fields, views) |f, *v| v.* = f;
         try joined("str_getcsv.quoted", views);
     }
 
     // ── replacement ─────────────────────────────────────────────────────────
-    try put("str_replace.basic", try zig_string.str_replace(a, "o", "0", "foo boo"));
+    try put("str_replace.basic", try hkm_string.str_replace(a, "o", "0", "foo boo"));
     {
         var count: usize = 0;
-        _ = try zig_string.str_replace_counted(a, "o", "0", "foo boo", &count);
+        _ = try hkm_string.str_replace_counted(a, "o", "0", "foo boo", &count);
         try num("str_replace.count", count);
     }
-    try put("str_replace.emptysearch", try zig_string.str_replace(a, "", "x", "abc"));
-    try put("str_ireplace.basic", try zig_string.str_ireplace(a, "WORLD", "there", "Hello World"));
-    try put("str_replace.chained", try zig_string.str_replace_many(a, &.{ "a", "b" }, &.{ "b", "c" }, "a"));
-    try put("str_replace.shortrepl", try zig_string.str_replace_many(a, &.{ "x", "y" }, &.{"X"}, "xyz"));
-    try put("strtr.bytemap", try zig_string.strtr(a, "hello", "el", "ip"));
-    try put("strtr.shortto", try zig_string.strtr(a, "abc", "abc", "x"));
-    try put("strtr.pairs.longest", try zig_string.strtr_pairs(a, "Hi all", &.{
+    try put("str_replace.emptysearch", try hkm_string.str_replace(a, "", "x", "abc"));
+    try put("str_ireplace.basic", try hkm_string.str_ireplace(a, "WORLD", "there", "Hello World"));
+    try put("str_replace.chained", try hkm_string.str_replace_many(a, &.{ "a", "b" }, &.{ "b", "c" }, "a"));
+    try put("str_replace.shortrepl", try hkm_string.str_replace_many(a, &.{ "x", "y" }, &.{"X"}, "xyz"));
+    try put("strtr.bytemap", try hkm_string.strtr(a, "hello", "el", "ip"));
+    try put("strtr.shortto", try hkm_string.strtr(a, "abc", "abc", "x"));
+    try put("strtr.pairs.longest", try hkm_string.strtr_pairs(a, "Hi all", &.{
         .{ "Hi", "Hello" },
         .{ "Hi all", "Hi everyone" },
     }));
-    try put("strtr.pairs.norescan", try zig_string.strtr_pairs(a, "a", &.{ .{ "a", "b" }, .{ "b", "c" } }));
-    try put("str_rot13.basic", try zig_string.str_rot13(a, "Hello, World! 42"));
-    try put("str_increment.z", try zig_string.str_increment(a, "z"));
-    try put("str_increment.Az", try zig_string.str_increment(a, "Az"));
-    try put("str_increment.a9", try zig_string.str_increment(a, "a9"));
-    try put("str_increment.Zz", try zig_string.str_increment(a, "Zz"));
-    try put("str_decrement.aa", try zig_string.str_decrement(a, "aa"));
-    try put("str_decrement.10", try zig_string.str_decrement(a, "10"));
-    try put("str_decrement.b0", try zig_string.str_decrement(a, "b0"));
+    try put("strtr.pairs.norescan", try hkm_string.strtr_pairs(a, "a", &.{ .{ "a", "b" }, .{ "b", "c" } }));
+    try put("str_rot13.basic", try hkm_string.str_rot13(a, "Hello, World! 42"));
+    try put("str_increment.z", try hkm_string.str_increment(a, "z"));
+    try put("str_increment.Az", try hkm_string.str_increment(a, "Az"));
+    try put("str_increment.a9", try hkm_string.str_increment(a, "a9"));
+    try put("str_increment.Zz", try hkm_string.str_increment(a, "Zz"));
+    try put("str_decrement.aa", try hkm_string.str_decrement(a, "aa"));
+    try put("str_decrement.10", try hkm_string.str_decrement(a, "10"));
+    try put("str_decrement.b0", try hkm_string.str_decrement(a, "b0"));
 
     // ── wrapping ────────────────────────────────────────────────────────────
-    try put("wordwrap.basic", try zig_string.wordwrap(a, "The quick brown fox sat over the lazy dog", 15, "\n", false));
-    try put("wordwrap.cut", try zig_string.wordwrap(a, "A very long woooooooooooord.", 8, "\n", true));
-    try put("wordwrap.nocut", try zig_string.wordwrap(a, "A very long woooooooooooooooooord. and something", 8, "\n", false));
-    try put("nl2br.xhtml", try zig_string.nl2br(a, "a\r\nb\nc\rd", true));
-    try put("nl2br.html", try zig_string.nl2br(a, "a\nb", false));
-    try put("chunk_split.3", try zig_string.chunk_split(a, "abcdefg", 3, "-"));
-    try num("str_word_count.default", zig_string.str_word_count("Hello fri3nd, you're looking          good today!", ""));
-    try num("str_word_count.digits", zig_string.str_word_count("Hello fri3nd, you're looking          good today!", "0..9"));
-    try joined("str_word_count.words", try zig_string.str_word_count_words(a, "Hello fri3nd, you're", ""));
-    try put("count_chars.used", try zig_string.count_chars_used(a, "hello"));
+    try put("wordwrap.basic", try hkm_string.wordwrap(a, "The quick brown fox sat over the lazy dog", 15, "\n", false));
+    try put("wordwrap.cut", try hkm_string.wordwrap(a, "A very long woooooooooooord.", 8, "\n", true));
+    try put("wordwrap.nocut", try hkm_string.wordwrap(a, "A very long woooooooooooooooooord. and something", 8, "\n", false));
+    try put("nl2br.xhtml", try hkm_string.nl2br(a, "a\r\nb\nc\rd", true));
+    try put("nl2br.html", try hkm_string.nl2br(a, "a\nb", false));
+    try put("chunk_split.3", try hkm_string.chunk_split(a, "abcdefg", 3, "-"));
+    try num("str_word_count.default", hkm_string.str_word_count("Hello fri3nd, you're looking          good today!", ""));
+    try num("str_word_count.digits", hkm_string.str_word_count("Hello fri3nd, you're looking          good today!", "0..9"));
+    try joined("str_word_count.words", try hkm_string.str_word_count_words(a, "Hello fri3nd, you're", ""));
+    try put("count_chars.used", try hkm_string.count_chars_used(a, "hello"));
 
     // ── comparison ──────────────────────────────────────────────────────────
-    try ord3("strcmp.lt", zig_string.strcmp("abc", "abd"));
-    try ord3("strcmp.prefix", zig_string.strcmp("abc", "abcd"));
-    try ord3("strncmp.eq", zig_string.strncmp("abcdef", "abcxyz", 3));
-    try ord3("strcasecmp.eq", zig_string.strcasecmp("HeLLo", "hello"));
-    try ord3("strnatcmp.img", zig_string.strnatcmp("img10", "img2"));
-    try ord3("strnatcmp.img2", zig_string.strnatcmp("img2", "img10"));
-    try ord3("strcmp.img", zig_string.strcmp("img10", "img2"));
-    try ord3("strnatcasecmp.eq", zig_string.strnatcasecmp("IMG12", "img12"));
-    try num("levenshtein.kitten", try zig_string.levenshtein(a, "kitten", "sitting"));
-    try num("levenshtein.costs", try zig_string.levenshtein_cost(a, "abcde", "abc", 1, 1, 5));
-    try num("similar_text.world", zig_string.similar_text("World", "Word"));
-    try num("similar_text.hello", zig_string.similar_text("Hello", "World"));
-    try num("similar_text.test", zig_string.similar_text("test", "text"));
-    try num("similar_text.phrase", zig_string.similar_text("PHP IS GREAT", "WITH MYSQL"));
-    try put("soundex.euler", try a.dupe(u8, &zig_string.soundex("Euler")));
-    try put("soundex.lukasiewicz", try a.dupe(u8, &zig_string.soundex("Lukasiewicz")));
-    try put("soundex.digits", try a.dupe(u8, &zig_string.soundex("123")));
-    try put("metaphone.thompson", try zig_string.metaphone(a, "Thompson", 0));
-    try put("metaphone.php", try zig_string.metaphone(a, "php", 0));
-    try put("metaphone.school", try zig_string.metaphone(a, "School", 0));
-    try put("metaphone.wright", try zig_string.metaphone(a, "Wright", 0));
-    try put("metaphone.knight", try zig_string.metaphone(a, "knight", 0));
-    try put("metaphone.capped", try zig_string.metaphone(a, "Thompson", 2));
+    try ord3("strcmp.lt", hkm_string.strcmp("abc", "abd"));
+    try ord3("strcmp.prefix", hkm_string.strcmp("abc", "abcd"));
+    try ord3("strncmp.eq", hkm_string.strncmp("abcdef", "abcxyz", 3));
+    try ord3("strcasecmp.eq", hkm_string.strcasecmp("HeLLo", "hello"));
+    try ord3("strnatcmp.img", hkm_string.strnatcmp("img10", "img2"));
+    try ord3("strnatcmp.img2", hkm_string.strnatcmp("img2", "img10"));
+    try ord3("strcmp.img", hkm_string.strcmp("img10", "img2"));
+    try ord3("strnatcasecmp.eq", hkm_string.strnatcasecmp("IMG12", "img12"));
+    try num("levenshtein.kitten", try hkm_string.levenshtein(a, "kitten", "sitting"));
+    try num("levenshtein.costs", try hkm_string.levenshtein_cost(a, "abcde", "abc", 1, 1, 5));
+    try num("similar_text.world", hkm_string.similar_text("World", "Word"));
+    try num("similar_text.hello", hkm_string.similar_text("Hello", "World"));
+    try num("similar_text.test", hkm_string.similar_text("test", "text"));
+    try num("similar_text.phrase", hkm_string.similar_text("PHP IS GREAT", "WITH MYSQL"));
+    try put("soundex.euler", try a.dupe(u8, &hkm_string.soundex("Euler")));
+    try put("soundex.lukasiewicz", try a.dupe(u8, &hkm_string.soundex("Lukasiewicz")));
+    try put("soundex.digits", try a.dupe(u8, &hkm_string.soundex("123")));
+    try put("metaphone.thompson", try hkm_string.metaphone(a, "Thompson", 0));
+    try put("metaphone.php", try hkm_string.metaphone(a, "php", 0));
+    try put("metaphone.school", try hkm_string.metaphone(a, "School", 0));
+    try put("metaphone.wright", try hkm_string.metaphone(a, "Wright", 0));
+    try put("metaphone.knight", try hkm_string.metaphone(a, "knight", 0));
+    try put("metaphone.capped", try hkm_string.metaphone(a, "Thompson", 2));
 
     // ── numbers ─────────────────────────────────────────────────────────────
-    try put("number_format.2dp", try zig_string.number_format(a, 1234.5678, 2, ".", ","));
-    try put("number_format.halfup", try zig_string.number_format(a, 2.5, 0, ".", ","));
-    try put("number_format.negzero", try zig_string.number_format(a, -0.004, 2, ".", ","));
-    try put("number_format.neg", try zig_string.number_format(a, -1234.5678, 2, ".", ","));
-    try put("number_format.tie", try zig_string.sprintf(a, "%s|%s|%s|%s", .{
-        try zig_string.number_format(a, 1.125, 2, ".", ","),
-        try zig_string.number_format(a, 2.5, 0, ".", ","),
-        try zig_string.number_format(a, 0.125, 2, ".", ","),
-        try zig_string.number_format(a, 7.25, 1, ".", ","),
+    try put("number_format.2dp", try hkm_string.number_format(a, 1234.5678, 2, ".", ","));
+    try put("number_format.halfup", try hkm_string.number_format(a, 2.5, 0, ".", ","));
+    try put("number_format.negzero", try hkm_string.number_format(a, -0.004, 2, ".", ","));
+    try put("number_format.neg", try hkm_string.number_format(a, -1234.5678, 2, ".", ","));
+    try put("number_format.tie", try hkm_string.sprintf(a, "%s|%s|%s|%s", .{
+        try hkm_string.number_format(a, 1.125, 2, ".", ","),
+        try hkm_string.number_format(a, 2.5, 0, ".", ","),
+        try hkm_string.number_format(a, 0.125, 2, ".", ","),
+        try hkm_string.number_format(a, 7.25, 1, ".", ","),
     }));
-    try put("number_format.euro", try zig_string.number_format(a, 1234567.891, 2, ",", " "));
-    try put("number_format.negdp", try zig_string.number_format(a, 1234.5678, -2, ".", ","));
-    try put("number_format.carry", try zig_string.number_format(a, 999.95, 1, ".", ","));
-    try put("number_format.nosep", try zig_string.number_format(a, 1000, 0, ".", ""));
+    try put("number_format.euro", try hkm_string.number_format(a, 1234567.891, 2, ",", " "));
+    try put("number_format.negdp", try hkm_string.number_format(a, 1234.5678, -2, ".", ","));
+    try put("number_format.carry", try hkm_string.number_format(a, 999.95, 1, ".", ","));
+    try put("number_format.nosep", try hkm_string.number_format(a, 1000, 0, ".", ""));
 
     // ── escaping ────────────────────────────────────────────────────────────
-    try put("addslashes.all", try zig_string.addslashes(a, "O'\"\\\x00"));
-    try put("stripslashes.all", try zig_string.stripslashes(a, "O\\'\\\"\\\\\\0"));
-    try put("stripslashes.trailing", try zig_string.stripslashes(a, "a\\"));
-    try put("addcslashes.ctrl", try zig_string.addcslashes(a, "foo[bar]\n\t\x01\xFF", "A..Z\n\t\x01\xFF"));
-    try put("addcslashes.digits", try zig_string.addcslashes(a, "abc09", "0..9"));
-    try put("addcslashes.az", try zig_string.addcslashes(a, "zoo['.']", "a..z"));
-    try put("stripcslashes.mixed", try zig_string.stripcslashes(a, "a\\n\\t\\x41\\101\\q"));
-    try put("quotemeta.basic", try zig_string.quotemeta(a, "1+1=2. (really?) [yes] $5 ^a*b\\c"));
-    try put("htmlspecialchars.all", try zig_string.htmlspecialchars(a, "<a href=\"x\">O'k & co</a>", .quotes));
-    try put("htmlspecialchars.compat", try zig_string.htmlspecialchars(a, "\"'", .compat));
-    try put("htmlspecialchars.none", try zig_string.htmlspecialchars(a, "\"'", .noquotes));
-    try put("htmlspecialchars.badutf", try zig_string.htmlspecialchars(a, "a\xFFb", .quotes));
-    try put("htmlspecialchars.twobad", try zig_string.htmlspecialchars(a, "\xFF\xFE", .quotes));
-    try put("htmlspecialchars.trunc", try zig_string.htmlspecialchars(a, "\xE2\x82", .quotes));
-    try put("htmlentities.german", try zig_string.htmlentities(a, "Grüße & <co>", .quotes));
-    try put("hsc_decode.basic", try zig_string.htmlspecialchars_decode(a, "&lt;p&gt;&amp;&quot;&#039;&apos;", .quotes));
-    try put("hsc_decode.apos", try zig_string.htmlspecialchars_decode(a, "&#39;|&#039;|&#x27;", .quotes));
-    try put("html_entity_decode.mix", try zig_string.html_entity_decode(a, "&copy; &#169; &#xA9; &nosuch; &amp; &#169", .quotes));
-    try put("strip_tags.allow", try zig_string.strip_tags_allowed(a, "<p>Hi <b>there</b><!-- c --><br/></p>", "<b><br>"));
-    try put("strip_tags.php", try zig_string.strip_tags(a, "a <? echo 1 ?> b <SCRIPT>x</SCRIPT>"));
-    try put("strip_tags.ltspace", try zig_string.strip_tags(a, "a < b > c"));
-    try put("strip_tags.unclosed", try zig_string.strip_tags(a, "a <b c"));
-    try put("strip_tags.attrgt", try zig_string.strip_tags(a, "<a title=\">\">x</a>"));
-    try put("strip_tags.nested", try zig_string.strip_tags(a, "<<b>>x"));
-    try put("strip_tags.case", try zig_string.strip_tags_allowed(a, "<B>x</b>", "<b>"));
+    try put("addslashes.all", try hkm_string.addslashes(a, "O'\"\\\x00"));
+    try put("stripslashes.all", try hkm_string.stripslashes(a, "O\\'\\\"\\\\\\0"));
+    try put("stripslashes.trailing", try hkm_string.stripslashes(a, "a\\"));
+    try put("addcslashes.ctrl", try hkm_string.addcslashes(a, "foo[bar]\n\t\x01\xFF", "A..Z\n\t\x01\xFF"));
+    try put("addcslashes.digits", try hkm_string.addcslashes(a, "abc09", "0..9"));
+    try put("addcslashes.az", try hkm_string.addcslashes(a, "zoo['.']", "a..z"));
+    try put("stripcslashes.mixed", try hkm_string.stripcslashes(a, "a\\n\\t\\x41\\101\\q"));
+    try put("quotemeta.basic", try hkm_string.quotemeta(a, "1+1=2. (really?) [yes] $5 ^a*b\\c"));
+    try put("htmlspecialchars.all", try hkm_string.htmlspecialchars(a, "<a href=\"x\">O'k & co</a>", .quotes));
+    try put("htmlspecialchars.compat", try hkm_string.htmlspecialchars(a, "\"'", .compat));
+    try put("htmlspecialchars.none", try hkm_string.htmlspecialchars(a, "\"'", .noquotes));
+    try put("htmlspecialchars.badutf", try hkm_string.htmlspecialchars(a, "a\xFFb", .quotes));
+    try put("htmlspecialchars.twobad", try hkm_string.htmlspecialchars(a, "\xFF\xFE", .quotes));
+    try put("htmlspecialchars.trunc", try hkm_string.htmlspecialchars(a, "\xE2\x82", .quotes));
+    try put("htmlentities.german", try hkm_string.htmlentities(a, "Grüße & <co>", .quotes));
+    try put("hsc_decode.basic", try hkm_string.htmlspecialchars_decode(a, "&lt;p&gt;&amp;&quot;&#039;&apos;", .quotes));
+    try put("hsc_decode.apos", try hkm_string.htmlspecialchars_decode(a, "&#39;|&#039;|&#x27;", .quotes));
+    try put("html_entity_decode.mix", try hkm_string.html_entity_decode(a, "&copy; &#169; &#xA9; &nosuch; &amp; &#169", .quotes));
+    try put("strip_tags.allow", try hkm_string.strip_tags_allowed(a, "<p>Hi <b>there</b><!-- c --><br/></p>", "<b><br>"));
+    try put("strip_tags.php", try hkm_string.strip_tags(a, "a <? echo 1 ?> b <SCRIPT>x</SCRIPT>"));
+    try put("strip_tags.ltspace", try hkm_string.strip_tags(a, "a < b > c"));
+    try put("strip_tags.unclosed", try hkm_string.strip_tags(a, "a <b c"));
+    try put("strip_tags.attrgt", try hkm_string.strip_tags(a, "<a title=\">\">x</a>"));
+    try put("strip_tags.nested", try hkm_string.strip_tags(a, "<<b>>x"));
+    try put("strip_tags.case", try hkm_string.strip_tags_allowed(a, "<B>x</b>", "<b>"));
 
     // ── encodings ───────────────────────────────────────────────────────────
-    try put("bin2hex.binary", try zig_string.bin2hex(a, "Hi\x00\xFF"));
-    try put("hex2bin.upper", try zig_string.hex2bin(a, "486900FF"));
-    try put("base64_encode.basic", try zig_string.base64_encode(a, "Hello, World!"));
-    try put("base64_decode.loose", try zig_string.base64_decode_loose(a, "SGVsbG8s\nIFdvcmxkIQ=="));
-    try put("urlencode.mixed", try zig_string.urlencode(a, "a b~c/d"));
-    try put("rawurlencode.mixed", try zig_string.rawurlencode(a, "a b~c/d"));
-    try put("urldecode.plus", try zig_string.urldecode(a, "a+b%20c"));
-    try put("rawurldecode.plus", try zig_string.rawurldecode(a, "a+b%20c"));
-    try put("urldecode.malformed", try zig_string.urldecode(a, "a%zz%2"));
-    try put("qp_encode.german", try zig_string.quoted_printable_encode(a, "Grüße = Grüße"));
-    try put("qp_encode.long", try zig_string.quoted_printable_encode(a, try zig_string.str_repeat(a, "a", 80)));
-    try put("qp_encode.trailsp", try zig_string.quoted_printable_encode(a, "line \r\nnext"));
-    try put("uuencode.abc", try zig_string.convert_uuencode(a, "abc"));
-    try put("uuencode.a", try zig_string.convert_uuencode(a, "a"));
-    try put("uudecode.roundtrip", try zig_string.convert_uudecode(a, try zig_string.convert_uuencode(a, "test\ntext text\r\n")));
+    try put("bin2hex.binary", try hkm_string.bin2hex(a, "Hi\x00\xFF"));
+    try put("hex2bin.upper", try hkm_string.hex2bin(a, "486900FF"));
+    try put("base64_encode.basic", try hkm_string.base64_encode(a, "Hello, World!"));
+    try put("base64_decode.loose", try hkm_string.base64_decode_loose(a, "SGVsbG8s\nIFdvcmxkIQ=="));
+    try put("urlencode.mixed", try hkm_string.urlencode(a, "a b~c/d"));
+    try put("rawurlencode.mixed", try hkm_string.rawurlencode(a, "a b~c/d"));
+    try put("urldecode.plus", try hkm_string.urldecode(a, "a+b%20c"));
+    try put("rawurldecode.plus", try hkm_string.rawurldecode(a, "a+b%20c"));
+    try put("urldecode.malformed", try hkm_string.urldecode(a, "a%zz%2"));
+    try put("qp_encode.german", try hkm_string.quoted_printable_encode(a, "Grüße = Grüße"));
+    try put("qp_encode.long", try hkm_string.quoted_printable_encode(a, try hkm_string.str_repeat(a, "a", 80)));
+    try put("qp_encode.trailsp", try hkm_string.quoted_printable_encode(a, "line \r\nnext"));
+    try put("uuencode.abc", try hkm_string.convert_uuencode(a, "abc"));
+    try put("uuencode.a", try hkm_string.convert_uuencode(a, "a"));
+    try put("uudecode.roundtrip", try hkm_string.convert_uudecode(a, try hkm_string.convert_uuencode(a, "test\ntext text\r\n")));
 
     // ── digests ─────────────────────────────────────────────────────────────
-    try put("md5.apple", try zig_string.md5(a, "apple"));
-    try put("md5.empty", try zig_string.md5(a, ""));
-    try put("sha1.apple", try zig_string.sha1(a, "apple"));
-    try num("crc32.fox", zig_string.crc32("The quick brown fox jumped over the lazy dog."));
-    try num("crc32.empty", zig_string.crc32(""));
+    try put("md5.apple", try hkm_string.md5(a, "apple"));
+    try put("md5.empty", try hkm_string.md5(a, ""));
+    try put("sha1.apple", try hkm_string.sha1(a, "apple"));
+    try num("crc32.fox", hkm_string.crc32("The quick brown fox jumped over the lazy dog."));
+    try num("crc32.empty", hkm_string.crc32(""));
 
     // ── sprintf ─────────────────────────────────────────────────────────────
-    try put("sprintf.basic", try zig_string.sprintf(a, "%s|%d|%%", .{ "hi", 42 }));
-    try put("sprintf.widths", try zig_string.sprintf(a, "%5d|%-5d|%05d|%+d|%+d", .{ 42, 42, 42, 42, -42 }));
-    try put("sprintf.padchar", try zig_string.sprintf(a, "%'x10d", .{42}));
-    try put("sprintf.padfloat", try zig_string.sprintf(a, "%'*10.3f", .{3.14159}));
-    try put("sprintf.radix", try zig_string.sprintf(a, "%b|%o|%x|%X", .{ 255, 255, 255, 255 }));
-    try put("sprintf.negradix", try zig_string.sprintf(a, "%b|%x", .{ -1, -1 }));
-    try put("sprintf.unsigned", try zig_string.sprintf(a, "%u|%u", .{ -1, 42 }));
-    try put("sprintf.char", try zig_string.sprintf(a, "%c%c", .{ 65, 97 }));
-    try put("sprintf.exp", try zig_string.sprintf(a, "%e|%E", .{ 1234.5678, 1234.5678 }));
-    try put("sprintf.expprec", try zig_string.sprintf(a, "%.2e|%.0e", .{ 1234.5678, 1234.5678 }));
-    try put("sprintf.expzero", try zig_string.sprintf(a, "%e", .{0.0}));
-    try put("sprintf.expneg", try zig_string.sprintf(a, "%e", .{-1234.5678}));
-    try put("sprintf.exptiny", try zig_string.sprintf(a, "%E", .{1e-300}));
-    try put("sprintf.g", try zig_string.sprintf(a, "%g|%G", .{ 0.00001234, 0.00001234 }));
-    try put("sprintf.g1e8", try zig_string.sprintf(a, "%g", .{100000000.0}));
-    try put("sprintf.g1234567", try zig_string.sprintf(a, "%g", .{1234567.0}));
-    try put("sprintf.g0001", try zig_string.sprintf(a, "%g", .{0.0001}));
-    try put("sprintf.gzero", try zig_string.sprintf(a, "%g", .{0.0}));
-    try put("sprintf.gprec", try zig_string.sprintf(a, "%.3g|%.10g", .{ 1234.5678, 1234.5678 }));
-    try put("sprintf.fixed", try zig_string.sprintf(a, "%f|%.2f|%.0f", .{ 1234.5678, 1234.5678, 1234.5678 }));
+    try put("sprintf.basic", try hkm_string.sprintf(a, "%s|%d|%%", .{ "hi", 42 }));
+    try put("sprintf.widths", try hkm_string.sprintf(a, "%5d|%-5d|%05d|%+d|%+d", .{ 42, 42, 42, 42, -42 }));
+    try put("sprintf.padchar", try hkm_string.sprintf(a, "%'x10d", .{42}));
+    try put("sprintf.padfloat", try hkm_string.sprintf(a, "%'*10.3f", .{3.14159}));
+    try put("sprintf.radix", try hkm_string.sprintf(a, "%b|%o|%x|%X", .{ 255, 255, 255, 255 }));
+    try put("sprintf.negradix", try hkm_string.sprintf(a, "%b|%x", .{ -1, -1 }));
+    try put("sprintf.unsigned", try hkm_string.sprintf(a, "%u|%u", .{ -1, 42 }));
+    try put("sprintf.char", try hkm_string.sprintf(a, "%c%c", .{ 65, 97 }));
+    try put("sprintf.exp", try hkm_string.sprintf(a, "%e|%E", .{ 1234.5678, 1234.5678 }));
+    try put("sprintf.expprec", try hkm_string.sprintf(a, "%.2e|%.0e", .{ 1234.5678, 1234.5678 }));
+    try put("sprintf.expzero", try hkm_string.sprintf(a, "%e", .{0.0}));
+    try put("sprintf.expneg", try hkm_string.sprintf(a, "%e", .{-1234.5678}));
+    try put("sprintf.exptiny", try hkm_string.sprintf(a, "%E", .{1e-300}));
+    try put("sprintf.g", try hkm_string.sprintf(a, "%g|%G", .{ 0.00001234, 0.00001234 }));
+    try put("sprintf.g1e8", try hkm_string.sprintf(a, "%g", .{100000000.0}));
+    try put("sprintf.g1234567", try hkm_string.sprintf(a, "%g", .{1234567.0}));
+    try put("sprintf.g0001", try hkm_string.sprintf(a, "%g", .{0.0001}));
+    try put("sprintf.gzero", try hkm_string.sprintf(a, "%g", .{0.0}));
+    try put("sprintf.gprec", try hkm_string.sprintf(a, "%.3g|%.10g", .{ 1234.5678, 1234.5678 }));
+    try put("sprintf.fixed", try hkm_string.sprintf(a, "%f|%.2f|%.0f", .{ 1234.5678, 1234.5678, 1234.5678 }));
     // Exact binary MIDPOINTS — see the generator for why these matter.
-    try put("sprintf.tie.f0", try zig_string.sprintf(a, "%.0f|%.0f|%.0f|%.0f|%.0f|%.0f", .{ 0.5, 1.5, 2.5, 3.5, -0.5, -2.5 }));
-    try put("sprintf.tie.f1", try zig_string.sprintf(a, "%.1f|%.1f|%.1f|%.1f", .{ 7.25, -7.25, 0.25, 0.75 }));
-    try put("sprintf.tie.f2", try zig_string.sprintf(a, "%.2f|%.2f|%.2f|%.2f", .{ 1.125, -1.125, 2.375, 8.125 }));
-    try put("sprintf.tie.f3", try zig_string.sprintf(a, "%.3f|%.3f", .{ 1.0625, 0.0625 }));
-    try put("sprintf.tie.e", try zig_string.sprintf(a, "%.1e|%.2e|%.0e|%.0e", .{ 1.25, 1.125, 1.5, 2.5 }));
-    try put("sprintf.tie.g", try zig_string.sprintf(a, "%.2g|%.2g|%.3g", .{ 1.25, 0.125, 320065.0 }));
-    try put("sprintf.nottie", try zig_string.sprintf(a, "%.2f|%.2f|%.2f", .{ 1.135, 0.045, 2.675 }));
-    try put("sprintf.exact1e25", try zig_string.sprintf(a, "%f", .{1e25}));
-    try put("sprintf.exact1e17", try zig_string.sprintf(a, "%.2f", .{1e17}));
-    try put("sprintf.exactmax", try zig_string.sprintf(a, "%.0f", .{1.7976931348623157e308}));
-    try put("sprintf.subnormal", try zig_string.sprintf(a, "%.3e|%.320f", .{ 5e-324, 5e-324 }));
-    try put("sprintf.preccap", try zig_string.sprintf(a, "%.60f", .{0.1}));
-    try put("sprintf.prec53", try zig_string.sprintf(a, "%.53f", .{0.1}));
-    try put("sprintf.negzero", try zig_string.sprintf(a, "%.2f|%.0f|%+.2f", .{ -0.0, -0.4, -0.0 }));
-    try put("sprintf.nonfinite", try zig_string.sprintf(a, "%f|%e|%g|%E", .{ inf, -inf, nan, inf }));
-    try put("sprintf.nonfinitepad", try zig_string.sprintf(a, "[%10.2f][%-10.2f][%010.2f]", .{ inf, inf, -inf }));
-    try put("sprintf.nonfinitestr", try zig_string.sprintf(a, "%s|%s", .{ inf, -inf }));
-    try put("sprintf.intwrap", try zig_string.sprintf(a, "%d|%d|%d|%d", .{ 1e30, -1e30, inf, nan }));
-    try put("sprintf.strprec", try zig_string.sprintf(a, "%10.3s|%-10.3s|", .{ "abcdefg", "abcdefg" }));
-    try put("sprintf.positional", try zig_string.sprintf(a, "%2$s %1$s", .{ "world", "hello" }));
-    try put("sprintf.reused", try zig_string.sprintf(a, "%1$s %1$s", .{"echo"}));
-    try put("sprintf.boolnull", try zig_string.sprintf(a, "%s|%s|%s", .{ true, false, null }));
-    try put("sprintf.strtoint", try zig_string.sprintf(a, "%d|%d|%d", .{ "12abc", "abc", "3.9" }));
-    try put("sprintf.floatstr", try zig_string.sprintf(a, "%s|%s|%s|%s", .{ 3.0, 0.1, 1e25, 1e-7 }));
-    try put("sprintf.float1e8", try zig_string.sprintf(a, "%s", .{100000000.0}));
-    try put("sprintf.floatthird", try zig_string.sprintf(a, "%s", .{1.0 / 3.0}));
-    try put("sprintf.zeropadneg", try zig_string.sprintf(a, "%08.3f|%-08.3f", .{ -1.5, -1.5 }));
-    try put("sprintf.strpad", try zig_string.sprintf(a, "%5s|%-5s|%05s", .{ "ab", "ab", "ab" }));
-    try put("sprintf.zeroradix", try zig_string.sprintf(a, "%b|%x", .{ 0, 0 }));
+    try put("sprintf.tie.f0", try hkm_string.sprintf(a, "%.0f|%.0f|%.0f|%.0f|%.0f|%.0f", .{ 0.5, 1.5, 2.5, 3.5, -0.5, -2.5 }));
+    try put("sprintf.tie.f1", try hkm_string.sprintf(a, "%.1f|%.1f|%.1f|%.1f", .{ 7.25, -7.25, 0.25, 0.75 }));
+    try put("sprintf.tie.f2", try hkm_string.sprintf(a, "%.2f|%.2f|%.2f|%.2f", .{ 1.125, -1.125, 2.375, 8.125 }));
+    try put("sprintf.tie.f3", try hkm_string.sprintf(a, "%.3f|%.3f", .{ 1.0625, 0.0625 }));
+    try put("sprintf.tie.e", try hkm_string.sprintf(a, "%.1e|%.2e|%.0e|%.0e", .{ 1.25, 1.125, 1.5, 2.5 }));
+    try put("sprintf.tie.g", try hkm_string.sprintf(a, "%.2g|%.2g|%.3g", .{ 1.25, 0.125, 320065.0 }));
+    try put("sprintf.nottie", try hkm_string.sprintf(a, "%.2f|%.2f|%.2f", .{ 1.135, 0.045, 2.675 }));
+    try put("sprintf.exact1e25", try hkm_string.sprintf(a, "%f", .{1e25}));
+    try put("sprintf.exact1e17", try hkm_string.sprintf(a, "%.2f", .{1e17}));
+    try put("sprintf.exactmax", try hkm_string.sprintf(a, "%.0f", .{1.7976931348623157e308}));
+    try put("sprintf.subnormal", try hkm_string.sprintf(a, "%.3e|%.320f", .{ 5e-324, 5e-324 }));
+    try put("sprintf.preccap", try hkm_string.sprintf(a, "%.60f", .{0.1}));
+    try put("sprintf.prec53", try hkm_string.sprintf(a, "%.53f", .{0.1}));
+    try put("sprintf.negzero", try hkm_string.sprintf(a, "%.2f|%.0f|%+.2f", .{ -0.0, -0.4, -0.0 }));
+    try put("sprintf.nonfinite", try hkm_string.sprintf(a, "%f|%e|%g|%E", .{ inf, -inf, nan, inf }));
+    try put("sprintf.nonfinitepad", try hkm_string.sprintf(a, "[%10.2f][%-10.2f][%010.2f]", .{ inf, inf, -inf }));
+    try put("sprintf.nonfinitestr", try hkm_string.sprintf(a, "%s|%s", .{ inf, -inf }));
+    try put("sprintf.intwrap", try hkm_string.sprintf(a, "%d|%d|%d|%d", .{ 1e30, -1e30, inf, nan }));
+    try put("sprintf.strprec", try hkm_string.sprintf(a, "%10.3s|%-10.3s|", .{ "abcdefg", "abcdefg" }));
+    try put("sprintf.positional", try hkm_string.sprintf(a, "%2$s %1$s", .{ "world", "hello" }));
+    try put("sprintf.reused", try hkm_string.sprintf(a, "%1$s %1$s", .{"echo"}));
+    try put("sprintf.boolnull", try hkm_string.sprintf(a, "%s|%s|%s", .{ true, false, null }));
+    try put("sprintf.strtoint", try hkm_string.sprintf(a, "%d|%d|%d", .{ "12abc", "abc", "3.9" }));
+    try put("sprintf.floatstr", try hkm_string.sprintf(a, "%s|%s|%s|%s", .{ 3.0, 0.1, 1e25, 1e-7 }));
+    try put("sprintf.float1e8", try hkm_string.sprintf(a, "%s", .{100000000.0}));
+    try put("sprintf.floatthird", try hkm_string.sprintf(a, "%s", .{1.0 / 3.0}));
+    try put("sprintf.zeropadneg", try hkm_string.sprintf(a, "%08.3f|%-08.3f", .{ -1.5, -1.5 }));
+    try put("sprintf.strpad", try hkm_string.sprintf(a, "%5s|%-5s|%05s", .{ "ab", "ab", "ab" }));
+    try put("sprintf.zeroradix", try hkm_string.sprintf(a, "%b|%x", .{ 0, 0 }));
 
     // ── multibyte ───────────────────────────────────────────────────────────
-    try num("mb_strlen.german", zig_string.mb_strlen("Grüße"));
+    try num("mb_strlen.german", hkm_string.mb_strlen("Grüße"));
     try num("strlen.german", "Grüße".len);
-    try num("mb_strlen.emoji", zig_string.mb_strlen("😀"));
-    try put("mb_substr.pos", zig_string.mb_substr("Grüße", 2));
-    try put("mb_substr.neg", zig_string.mb_substr("Grüße", -2));
-    try put("mb_substr.len", zig_string.mb_substr_len("Grüße", 1, 2));
-    try put("mb_substr.neglen", zig_string.mb_substr_len("Grüße", 1, -1));
-    try posv("mb_strpos.german", zig_string.mb_strpos("Grüße", "ß"));
-    try posv("strpos.german", zig_string.strpos("Grüße", "ß"));
-    try posv("mb_strrpos.german", zig_string.mb_strrpos("Grüße", "e"));
-    try put("mb_strtoupper.german", try zig_string.mb_strtoupper(a, "Grüße"));
-    try put("mb_strtolower.german", try zig_string.mb_strtolower(a, "GRÜSSE"));
-    try put("mb_strtoupper.greek", try zig_string.mb_strtoupper(a, "αβγ"));
-    try put("mb_strtolower.cyr", try zig_string.mb_strtolower(a, "ПРИВЕТ"));
-    try put("mb_convert_case.title", try zig_string.mb_convert_case(a, "mary had a LITTLE lamb", .title));
-    try joined("mb_str_split.2", try zig_string.mb_str_split(a, "Grüße", 2));
-    try put("mb_str_pad.both", try zig_string.mb_str_pad(a, "ü", 5, "-", .both));
-    try boolean("mb_check_encoding.good", zig_string.mb_check_encoding("Grüße"));
-    try boolean("mb_check_encoding.bad", zig_string.mb_check_encoding("a\xFFb"));
+    try num("mb_strlen.emoji", hkm_string.mb_strlen("😀"));
+    try put("mb_substr.pos", hkm_string.mb_substr("Grüße", 2));
+    try put("mb_substr.neg", hkm_string.mb_substr("Grüße", -2));
+    try put("mb_substr.len", hkm_string.mb_substr_len("Grüße", 1, 2));
+    try put("mb_substr.neglen", hkm_string.mb_substr_len("Grüße", 1, -1));
+    try posv("mb_strpos.german", hkm_string.mb_strpos("Grüße", "ß"));
+    try posv("strpos.german", hkm_string.strpos("Grüße", "ß"));
+    try posv("mb_strrpos.german", hkm_string.mb_strrpos("Grüße", "e"));
+    try put("mb_strtoupper.german", try hkm_string.mb_strtoupper(a, "Grüße"));
+    try put("mb_strtolower.german", try hkm_string.mb_strtolower(a, "GRÜSSE"));
+    try put("mb_strtoupper.greek", try hkm_string.mb_strtoupper(a, "αβγ"));
+    try put("mb_strtolower.cyr", try hkm_string.mb_strtolower(a, "ПРИВЕТ"));
+    try put("mb_convert_case.title", try hkm_string.mb_convert_case(a, "mary had a LITTLE lamb", .title));
+    try joined("mb_str_split.2", try hkm_string.mb_str_split(a, "Grüße", 2));
+    try put("mb_str_pad.both", try hkm_string.mb_str_pad(a, "ü", 5, "-", .both));
+    try boolean("mb_check_encoding.good", hkm_string.mb_check_encoding("Grüße"));
+    try boolean("mb_check_encoding.bad", hkm_string.mb_check_encoding("a\xFFb"));
 
     // ── ctype ───────────────────────────────────────────────────────────────
-    try boolean("ctype_digit.empty", zig_string.ctype_digit(""));
-    try boolean("ctype_digit.digits", zig_string.ctype_digit("0123"));
-    try boolean("ctype_digit.negative", zig_string.ctype_digit("-1"));
-    try boolean("ctype_alnum.spaced", zig_string.ctype_alnum("abc 123"));
-    try boolean("ctype_punct.basic", zig_string.ctype_punct("!?-.,"));
-    try boolean("ctype_space.all", zig_string.ctype_space(" \t\n\r\x0B\x0C"));
-    try boolean("ctype_xdigit.bad", zig_string.ctype_xdigit("AG10"));
+    try boolean("ctype_digit.empty", hkm_string.ctype_digit(""));
+    try boolean("ctype_digit.digits", hkm_string.ctype_digit("0123"));
+    try boolean("ctype_digit.negative", hkm_string.ctype_digit("-1"));
+    try boolean("ctype_alnum.spaced", hkm_string.ctype_alnum("abc 123"));
+    try boolean("ctype_punct.basic", hkm_string.ctype_punct("!?-.,"));
+    try boolean("ctype_space.all", hkm_string.ctype_space(" \t\n\r\x0B\x0C"));
+    try boolean("ctype_xdigit.bad", hkm_string.ctype_xdigit("AG10"));
 }
 
 test "every answer matches PHP" {

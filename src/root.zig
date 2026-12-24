@@ -1,13 +1,13 @@
-//! zig-string — PHP's string library, in Zig.
+//! hkm-string — PHP's string library, in Zig.
 //!
 //! ```zig
-//! const zig_string = @import("zig_string");
+//! const hkm_string = @import("hkm_string");
 //!
-//! const upper = try zig_string.strtoupper(allocator, "hello");  // "HELLO"
+//! const upper = try hkm_string.strtoupper(allocator, "hello");  // "HELLO"
 //! defer allocator.free(upper);
 //!
-//! if (zig_string.strpos("needle in a haystack", "in")) |at| { … } // 7, or null
-//! const name = zig_string.trim(raw, zig_string.TRIM_DEFAULT);       // a view, no free
+//! if (hkm_string.strpos("needle in a haystack", "in")) |at| { … } // 7, or null
+//! const name = hkm_string.trim(raw, hkm_string.TRIM_DEFAULT);       // a view, no free
 //! ```
 //!
 //! Every function is named after the PHP function it implements and behaves the
@@ -139,7 +139,7 @@ pub const TRIM_DEFAULT = common.TRIM_DEFAULT;
 pub const UCWORDS_DELIMITERS = case.UCWORDS_DELIMITERS;
 
 /// An owning, growable string with the whole surface below as methods —
-/// `var s = try zig_string.String.from(a, "x"); defer s.deinit();` and then
+/// `var s = try hkm_string.String.from(a, "x"); defer s.deinit();` and then
 /// `s.strtoupper()`, `try s.str_replace("a", "b")`, `s.strpos("c")`. One
 /// `defer` for a whole pipeline, and `trim`/`substr`/`strtoupper`/`strrev`
 /// happen in the buffer it already owns rather than in a fresh allocation.
