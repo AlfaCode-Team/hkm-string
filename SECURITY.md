@@ -18,8 +18,9 @@ Use GitHub's private vulnerability reporting — the **Report a vulnerability**
 button on the repository's *Security* tab. It opens a private thread with the
 maintainers and needs no email address.
 
-<!-- Replace the line below with a real address before publishing the repo. -->
-If you cannot use that, email `SECURITY-CONTACT-TO-BE-FILLED-IN`.
+If you cannot use that, email <shamavurasheed@gmail.com> with
+`hkm-string security` in the subject line, and say in the first line that it is
+a vulnerability report so it is not read as an ordinary bug.
 
 What helps:
 
