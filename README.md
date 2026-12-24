@@ -89,8 +89,11 @@ get wrong.
 ## Install
 
 ```sh
-zig fetch --save git+https://github.com/AlfaCode-Team/hkm-string
+zig fetch --save git+https://github.com/AlfaCode-Team/hkm-string#v0.1.0
 ```
+
+Pin the tag, as above, and your build is reproducible. Drop the `#v0.1.0` to
+track `main` instead, which is where unreleased work lands.
 
 ```zig
 // build.zig
