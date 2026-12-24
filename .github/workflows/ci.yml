@@ -21,7 +21,7 @@ jobs:
     name: zig fmt
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: mlugg/setup-zig@v2
         with:
           version: ${{ env.ZIG_VERSION }}
@@ -31,7 +31,7 @@ jobs:
     name: the README's numbers are still true
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # The badges and the status line carry hand-written counts. This fails
       # if any of them has drifted from the code they describe.
       - run: sh tools/check-readme.sh
@@ -48,7 +48,7 @@ jobs:
         # aarch64-macos and x86_64-macos, and development happens there.
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: mlugg/setup-zig@v2
         with:
           version: ${{ env.ZIG_VERSION }}
@@ -66,7 +66,7 @@ jobs:
       matrix:
         mode: [Debug, ReleaseSafe, ReleaseFast, ReleaseSmall]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: mlugg/setup-zig@v2
         with:
           version: ${{ env.ZIG_VERSION }}
@@ -86,7 +86,7 @@ jobs:
           - x86_64-macos
           - wasm32-wasi
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: mlugg/setup-zig@v2
         with:
           version: ${{ env.ZIG_VERSION }}
@@ -96,7 +96,7 @@ jobs:
     name: golden.txt still matches a real PHP
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           # Must match the version test/golden.txt was recorded on. PHP's own
@@ -123,7 +123,7 @@ jobs:
     name: install the static library
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: mlugg/setup-zig@v2
         with:
           version: ${{ env.ZIG_VERSION }}
