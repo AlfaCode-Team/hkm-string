@@ -1,5 +1,9 @@
 # Third-party notices
 
+> These notices travel with the algorithms ported from php-src. The project's
+> own licence is [`LICENSE`](LICENSE) (MIT), kept to the canonical MIT text so
+> that it is detected as such; this file is where the third-party terms live.
+
 This library is MIT licensed (see `LICENSE`), but several functions are
 **transcriptions of C code from php-src** rather than independent
 implementations. They were ported deliberately and line by line, because the
