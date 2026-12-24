@@ -33,11 +33,13 @@ function** alongside the faithful one — never a change to the faithful one.
 
 Three things follow from the rule:
 
-1. **PHP's source is the reference, not PHP's manual.** The manual is wrong in
-   at least two places this library knows of (`trim`'s default character set
-   omits the form feed; `strspn` is documented as if it took `a..z` ranges and
-   does not). Where they disagree, a running PHP wins, and `ext/standard/*.c`
-   explains why.
+1. **PHP's source is the reference, not PHP's manual — and a *version* of it.**
+   The manual is wrong about `strspn`, which is documented as if it took `a..z`
+   ranges and does not. It is out of date about `trim`'s default character set,
+   which gained the form feed in **8.6** and does not have it in **8.4**. Where
+   they disagree a running PHP wins, `ext/standard/*.c` explains why, and the
+   version matters: `test/golden.txt` is recorded on **8.6.1**, and CI holds it
+   to that same version.
 2. **A behaviour claim needs a recorded answer, not an argument.** "PHP does X"
    is settled by adding a case to `test/golden.txt` and watching it pass or
    fail — see [below](#adding-or-changing-a-function).
@@ -53,7 +55,8 @@ Three things follow from the rule:
 | | |
 |---|---|
 | **Zig 0.17.1** | required — the build pins `minimum_zig_version` |
-| **PHP 8.4+** | only to *regenerate* the test data; the test suite itself needs no PHP |
+| **PHP 8.6.x** | only to *regenerate* the test data; the test suite itself needs no PHP |
+| | it must be 8.6: PHP's string behaviour moves between releases, and `test/golden.txt` is recorded on **8.6.1** |
 | | the PHP needs `mbstring` and `ctype` (both are in a default build) |
 
 ```sh

@@ -70,11 +70,12 @@ Three reasons, in the order they matter.
 know this library: `str_pad`, `ucwords`, `number_format`, `htmlspecialchars`,
 `strnatcmp`. There is nothing to learn and no new vocabulary to argue about.
 
-**2. The behaviour is PHP's, not the manual's.** Those are different things.
-PHP's manual says `trim` strips `" \n\r\t\v\x00"`. It also strips the form feed
-— php-src's own comment says so, and PHP 8.6.1 does it. The manual is wrong, and
-a parity suite is what found it. Same story for `strspn`, which does *not*
-accept `'0..9'` ranges even though `trim` and `ucwords` do.
+**2. The behaviour is PHP's, not the manual's, and it is pinned to a version.**
+Those are different things. PHP's manual says `trim` strips `" \n\r\t\v\x00"`;
+on **8.6** it also strips the form feed, which php-src's own comment has said
+for years, and on **8.4** it does not. A parity suite found that, and it is why
+every claim here names 8.6.1 rather than "PHP". Same story for `strspn`, which
+does *not* accept `'0..9'` ranges even though `trim` and `ucwords` do.
 
 **3. Zig can do better than PHP in the places PHP had no choice.** PHP must copy
 a string to return part of one; Zig can return a view. PHP returns `false` for
@@ -929,10 +930,12 @@ metaphone('Thompson')           // '0MPSN'        — TH is '0'
 htmlspecialchars("a\xFFb")      // "a\u{FFFD}b"   — ENT_SUBSTITUTE since 8.1
 ucwords('hELLO wORLD')          // 'HELLO WORLD'  — does not lowercase the rest
 strspn('42 is', '0..9 ')        // 0              — NO range syntax here
-trim("\x0Cabc")                 // 'abc'          — the form feed IS stripped
+trim("\x0Cabc")                 // 'abc'          — form feed: stripped on 8.6, NOT on 8.4
 ```
 
-The last two are places **PHP's manual is wrong** and the code is right. See
+`strspn` is a place **PHP's manual is wrong** and the code is right. `trim`'s
+form feed is something subtler — a behaviour PHP *changed* — and the recorded
+answers are what caught it. See
 [How it is held to PHP](#how-it-is-held-to-php).
 
 ---
@@ -964,8 +967,10 @@ Unicode mappings (`src/casemap.zig`) and 253 HTML 4.01 entities
 
 Four real bugs, none of which a type-checker or a careful read would have found:
 
-- **`trim`'s default set was missing the form feed.** The manual omits it;
-  php-src's own comment includes it; PHP strips it.
+- **`trim`'s default set was missing the form feed.** The manual omits it,
+  php-src's own comment includes it, and PHP 8.6 strips it — though **8.4 does
+  not**, so this is a behaviour that changed under the manual rather than a
+  manual that was simply wrong. The library follows 8.6.1, its stated target.
 - **`strspn`/`strcspn` do not accept `..` ranges** — they skip `php_charmask`,
   so `strspn('42 is', '0..9 ')` is 0, not 3. `trim`, `ucwords`, `addcslashes`
   and `str_word_count` *do* accept them.
@@ -1105,7 +1110,8 @@ zig build                          # install libzigstring.a for non-Zig callers
 sh tools/check-readme.sh           # every number above is checked against the code
 ```
 
-Regenerating the data (needs a local PHP 8.4+):
+Regenerating the data (needs a local **PHP 8.6.x** — the version the
+answers are recorded on; an older PHP will produce a different `golden.txt`):
 
 ```sh
 php tools/gen-golden.php   > test/golden.txt

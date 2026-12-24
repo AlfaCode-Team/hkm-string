@@ -95,13 +95,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          # Must match the version test/golden.txt was recorded on. PHP's own
+          # string behaviour moves between releases — `trim` gained the form
+          # feed in its default set in 8.6 — so checking the recorded answers
+          # against a different PHP tests the wrong thing.
+          php-version: '8.6'
           extensions: mbstring, ctype
           coverage: none
       # Regenerate the recorded answers and compare. A diff here is a real
-      # change in PHP's behaviour between the version golden.txt was recorded
-      # on (8.6.1) and the version in this job — worth reading, never worth
-      # committing blind. See CONTRIBUTING.md.
+      # change in PHP's behaviour within the 8.6 line — worth reading, never
+      # worth committing blind. See CONTRIBUTING.md.
       - name: Regenerate
         run: php tools/gen-golden.php > /tmp/golden.new
       - name: Compare
